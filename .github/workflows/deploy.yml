@@ -11,6 +11,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-studio
   cancel-in-progress: false
@@ -41,10 +44,14 @@ jobs:
 
       - name: rsync to VPS
         # --delete keeps the server an exact mirror of main: removed files go away.
+        # The deploy user and host come from repo secrets, so they stay out of this public file.
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
           rsync -az --delete --stats \
             -e "ssh -i ~/.ssh/deploy_key -p 2200 -o IdentitiesOnly=yes" \
-            .deploy/ from-avalon@69.62.118.163:/ | tail -n 15
+            .deploy/ "$DEPLOY_USER@$DEPLOY_HOST:/" | tail -n 15
 
       - name: Verify the site answers
         # A transient connect failure from a runner should cost seconds, not
