@@ -39,8 +39,9 @@ jobs:
         # would otherwise linger on the server forever.
         run: |
           rm -rf .deploy && mkdir .deploy
-          cp -r index.html .htaccess CHANGELOG.md assets css js preview .deploy/
+          cp -r index.html .htaccess CHANGELOG.md assets css js preview bio .deploy/
           rm -f .deploy/preview/snapshot.html
+          rm -rf .deploy/bio/tools .deploy/bio/CLAUDE.md .deploy/bio/.gitignore
 
       - name: rsync to VPS
         # --delete keeps the server an exact mirror of main: removed files go away.

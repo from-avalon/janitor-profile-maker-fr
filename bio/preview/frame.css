@@ -1,0 +1,15 @@
+/* The editor's marks on the preview. Kept to outlines so nothing here moves the
+ * bio's own layout; !important because a bio's inline styles would otherwise
+ * win. The colours match --sel in css/app.css by hand: this is another document. */
+#jbm-slot [data-bid] { cursor: pointer; }
+#jbm-slot [data-bid]:hover { outline: 1px dashed rgba(255, 59, 78, 0.65) !important; outline-offset: 3px !important; }
+#jbm-slot [data-bid].jbm-sel { outline: 2px solid #ff3b4e !important; outline-offset: 3px !important; }
+#jbm-slot [data-ed]:hover { cursor: text; }
+#jbm-slot .jbm-editing {
+  outline: 2px solid #fbbf24 !important; outline-offset: 2px !important;
+  cursor: text !important; caret-color: #fbbf24;
+}
+.jbm-empty {
+  padding: 28px 16px; text-align: center; opacity: 0.6; font-size: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.25); border-radius: 10px;
+}
