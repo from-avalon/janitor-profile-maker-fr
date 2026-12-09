@@ -5,7 +5,7 @@
 # the studio is served under a sub-path): captured data is cacheable, everything
 # else is code you might have just pushed, so the browser must not hold on to it.
 <IfModule mod_headers.c>
-  <If "%{REQUEST_URI} =~ m#/preview/(profiles|assets)/#">
+  <If "%{REQUEST_URI} =~ m#/preview/(profiles/|assets/|janitor\.css)#">
     Header set Cache-Control "public, max-age=3600"
   </If>
   <Else>

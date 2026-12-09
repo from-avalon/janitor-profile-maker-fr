@@ -1,0 +1,10 @@
+# Captures of real pages stay out: preview/page.html is the scrubbed build.
+*.mhtml
+*.mht
+
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/*
+.idea/

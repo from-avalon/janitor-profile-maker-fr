@@ -9,6 +9,19 @@ Add an entry in the same pull request as the change. A heading is the date and
 a short title, `## 2026-09-09 — Title`, followed by one to three short
 paragraphs.
 
+## 2026-12-09 — New: Bio Studio, for your bots' descriptions
+
+A sister app for the page your bot is listed with. Build a description from
+blocks — banners, galleries, swipe carousels, looping videos, a music player,
+collapsible sections, character cards, stat bars, buttons — or start from one
+of six templates, and watch it on a real JanitorAI bot page as a phone or a
+computer shows it. Press Copy HTML and paste it into your bot's Description.
+
+Keep the links you use everywhere (Discord, your preset) as variables like
+`[[discord]]`, save blocks you reuse to your library, and take the library to
+another device as one file. The preview drops anything JanitorAI would strip,
+and Checks says why. Open it with the **Bio Studio** button at the top.
+
 ## 2026-10-14 — Operator terminal: squads, filters, an asset archive, and Profile data as a file
 
 Profile data can now be kept as a file. **Save Profile data** downloads

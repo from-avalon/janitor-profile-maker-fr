@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JanitorAI Bio Studio</title>
+<meta name="description" content="Build a JanitorAI bot description visually: blocks, templates, a live preview of the real page, and a library of the pieces you reuse.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="brand-mark">✦</span><span class="brand-name">Bio Studio</span><span class="brand-sub">for JanitorAI</span></div>
+  <div class="doc-name">
+    <input id="doc-name" type="text" spellcheck="false" aria-label="Bio name">
+    <button class="btn btn-ghost" id="btn-bios" title="Your saved bios">My bios ▾</button>
+  </div>
+  <div class="top-mid">
+    <button class="btn btn-icon" id="btn-undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="btn btn-icon" id="btn-redo" title="Redo (Ctrl+Y)">↷</button>
+    <div class="seg" id="device" role="group" aria-label="Preview size">
+      <button data-device="phone" class="on" title="Preview as a phone">📱 Phone</button>
+      <button data-device="desktop" title="Preview as a computer">🖥 Desktop</button>
+    </div>
+  </div>
+  <div class="top-right">
+    <a class="btn btn-ghost sibling-link" href="../" title="Profile CSS Studio — design your JanitorAI profile page"><span class="sibling-mark">{ }</span> Profile Studio</a>
+    <button class="btn" id="btn-import" title="Open a bio, a library file or paste HTML">Import</button>
+    <button class="btn" id="btn-export" title="Save files">Export ▾</button>
+    <button class="btn btn-primary" id="btn-copy" title="Copy the HTML to paste into Janitor's description">Copy HTML</button>
+  </div>
+</header>
+
+<div class="main">
+  <nav class="rail" id="rail">
+    <button data-tab="add" class="on" title="Add blocks"><span class="ri">＋</span><span>Add</span></button>
+    <button data-tab="layers" title="Blocks in this bio"><span class="ri">☰</span><span>Layers</span></button>
+    <button data-tab="templates" title="Start from a template"><span class="ri">▦</span><span>Templates</span></button>
+    <button data-tab="library" title="Your variables and saved chunks"><span class="ri">❖</span><span>Library</span></button>
+    <button data-tab="style" title="Colours, fonts, background"><span class="ri">◐</span><span>Style</span></button>
+    <div class="rail-fill"></div>
+    <button data-tab="help" title="How this works"><span class="ri">?</span><span>Help</span></button>
+  </nav>
+
+  <aside class="panel" id="panel"></aside>
+
+  <section class="canvas" id="canvas">
+    <div class="stage" id="stage">
+      <div class="device" id="device-box"><iframe id="frame" src="preview/page.html" title="Preview of the bot page"></iframe></div>
+    </div>
+    <div class="canvas-hint" id="canvas-hint">Click a block to select it · double-click text to type</div>
+  </section>
+
+  <aside class="inspector" id="inspector"></aside>
+</div>
+
+<footer class="dock" id="dock">
+  <div class="dock-bar">
+    <div class="dock-tabs">
+      <button data-dock="code" class="on">HTML</button>
+      <button data-dock="checks">Checks <span class="pill" id="check-count">0</span></button>
+    </div>
+    <div class="dock-info" id="dock-info"></div>
+    <label class="check"><input type="checkbox" id="opt-compact"> Compact</label>
+    <button class="btn btn-ghost btn-sm" id="dock-toggle" title="Show or hide">▾</button>
+  </div>
+  <div class="dock-body">
+    <textarea id="code" readonly spellcheck="false"></textarea>
+    <div id="checks" hidden></div>
+  </div>
+</footer>
+
+<div id="toasts"></div>
+
+<script src="js/util.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/sanitize.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/library.js"></script>
+<script src="js/fields.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

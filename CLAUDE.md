@@ -4,6 +4,13 @@ A live simulator for JanitorAI profile themes. The preview is the real JanitorAI
 profile page (its own DOM and stylesheets, captured), with the user's About Me
 HTML injected where JanitorAI injects it. See README.md for what it does.
 
+## `bio/` — the Bio Studio
+
+A second, separate app in this repo: a block-based editor for bot
+*descriptions*, served at `bio/` beside the studio and linked from its top bar
+(and back). It shares nothing with the studio's code; read `bio/CLAUDE.md`
+before changing it. Changelog entries for it go in the one CHANGELOG.md.
+
 ## This is a static site — keep it that way
 
 - `index.html` + `css/app.css` + the files in `js/`. **No bundler, no framework,
@@ -218,7 +225,7 @@ creator's CSS** — names and coarse labels only.
 
 Every push to `main` deploys to **https://tools.from-avalon.com/janitor-profile-maker/** (public)
 via `.github/workflows/deploy.yml`. It takes about 30 seconds and
-there is nothing to build: the workflow rsyncs `index.html .htaccess CHANGELOG.md assets css js preview`
+there is nothing to build: the workflow rsyncs `index.html .htaccess CHANGELOG.md assets css js preview bio`
 to the VPS docroot with `--delete`, so the server always mirrors `main` exactly.
 
 - `.htaccess` (in this repo) holds the cache policy, compression, and a fix for
