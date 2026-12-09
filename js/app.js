@@ -87,6 +87,12 @@
   var frameReady = false;
   var index = {};          // normalised selector -> { property: value }
   var lintIssues = [];
+  /* Three kinds of finding, never added together: the wording for one is
+   * wrong for the others. Blocked: JanitorAI strips it. Advisory: nothing is
+   * stripped, but whitespace renders as a gap (lint.js's analyseSpacing).
+   * Markdown: nothing is stripped, but JanitorAI's Markdown pass rewrites the
+   * line (analyseMarkdown). The rank picks a colour when kinds share a line. */
+  var SEVERITY_RANK = { blocked: 0, advisory: 1, markdown: 2 };
 
   // ---------------------------------------------------------------- events
   //
@@ -478,7 +484,7 @@
     // whole declarations rather than individual tokens.
     lintIssues.forEach(function (it) {
       if (it.start < cursor) return;
-      var tok = it.severity === 'advisory' ? 'tok-advisory' : 'tok-blocked';
+      var tok = 'tok-' + it.severity;
       html += tokeniseMixed(css.slice(cursor, it.start));
       html += '<span class="' + tok + '">' + tokeniseMixed(css.slice(it.start, it.end)) + '</span>';
       cursor = it.end;
@@ -487,15 +493,15 @@
     highlight.innerHTML = html + '\n';
 
     var lines = css.split('\n').length;
-    // A line with any blocked issue reads as blocked even if it also has an
-    // advisory one; only advisory-only lines get the milder amber marker.
+    // A line takes the colour of its worst issue: blocked (red) over a layout
+    // gap (amber) over a Markdown rewrite (blue).
     var bad = {};
     lintIssues.forEach(function (it) {
-      if (bad[it.line] !== 'blocked') bad[it.line] = it.severity === 'advisory' ? 'advisory' : 'blocked';
+      if (!bad[it.line] || SEVERITY_RANK[it.severity] < SEVERITY_RANK[bad[it.line]]) bad[it.line] = it.severity;
     });
     var g = '';
     for (var i = 1; i <= lines; i++) {
-      var cls = bad[i] === 'blocked' ? ' class="has-issue"' : bad[i] === 'advisory' ? ' class="has-advisory"' : '';
+      var cls = bad[i] ? ' class="has-' + bad[i] + '"' : '';
       g += '<div' + cls + '>' + i + '</div>';
     }
     gutter.innerHTML = g;
@@ -518,16 +524,33 @@
     else highlightStale = true;
   }
 
+  function lintCounts() {
+    var n = { blocked: 0, advisory: 0, markdown: 0 };
+    lintIssues.forEach(function (it) { n[it.severity] = (n[it.severity] || 0) + 1; });
+    return n;
+  }
+
+  /* "2 blocked · 1 layout warning · 3 Markdown rewrites", for whichever there are. */
+  function lintSummary(n, blockedOne, blockedMany) {
+    var parts = [];
+    if (n.blocked) parts.push(n.blocked + (n.blocked === 1 ? blockedOne : blockedMany));
+    if (n.advisory) parts.push(n.advisory + (n.advisory === 1 ? ' layout warning' : ' layout warnings'));
+    if (n.markdown) parts.push(n.markdown + (n.markdown === 1 ? ' Markdown rewrite' : ' Markdown rewrites'));
+    return parts;
+  }
+
+  /* The worst kind present, for colouring a heading or the status bar. */
+  function worstSeverity(n) {
+    return n.blocked ? 'blocked' : n.advisory ? 'advisory' : n.markdown ? 'markdown' : '';
+  }
+
   /* The one-line verdict in the status bar: what JanitorAI would strip. */
   function renderStatus() {
-    var blocked = lintIssues.filter(function (it) { return it.severity !== 'advisory'; }).length;
-    var advisory = lintIssues.length - blocked;
+    var n = lintCounts();
     var button = $('#status-lint');
-    var parts = [];
-    if (blocked) parts.push(blocked + ' blocked');
-    if (advisory) parts.push(advisory + (advisory === 1 ? ' layout warning' : ' layout warnings'));
+    var parts = lintSummary(n, ' blocked', ' blocked');
     button.textContent = parts.length ? '● ' + parts.join(' · ') : '✓ Clean';
-    button.className = 'status-lint ' + (blocked ? 'is-blocked' : advisory ? 'is-advisory' : 'is-clean');
+    button.className = 'status-lint is-' + (worstSeverity(n) || 'clean');
     $('#code-stats').textContent = state.code.split('\n').length + ' lines · ' + state.code.length + ' chars';
   }
 
@@ -539,27 +562,21 @@
     var box = $('#lint');
     if (!lintIssues.length) {
       box.innerHTML = '<div class="lint-clean"><b>✓ Clean</b> — nothing here gets stripped by JanitorAI, ' +
-        'and no layout gaps either.</div>';
+        'no layout gaps, and nothing its Markdown pass would rewrite.</div>';
       return;
     }
-    // Blocked (JanitorAI strips it) and advisory (nothing stripped, but a
-    // whitespace-only text node between two inline elements will render as a
-    // gap — see js/lint.js's analyseSpacing) are counted separately: the
-    // wording for one would be wrong for the other.
-    var blocked = lintIssues.filter(function (it) { return it.severity !== 'advisory'; }).length;
-    var advisory = lintIssues.length - blocked;
-    var head = [];
-    if (blocked) head.push(blocked + (blocked === 1 ? ' blocked rule' : ' blocked rules'));
-    if (advisory) head.push(advisory + (advisory === 1 ? ' layout warning' : ' layout warnings'));
-    // Amber heading only when there is nothing worse to report — a mix, or
-    // blocked issues alone, keeps the more urgent red.
-    var html = '<div class="lint-head' + (!blocked && advisory ? ' lint-head--advisory' : '') + '">' +
-      head.join(' · ') +
-      (advisory ? '<button type="button" class="lint-fix" id="lint-fix-all">Remove ' +
-        (advisory === 1 ? 'it' : 'all ' + advisory) + '</button>' : '') +
+    var n = lintCounts();
+    // The heading takes the colour of the worst kind present: a mix keeps
+    // the more urgent one.
+    var worst = worstSeverity(n);
+    // "Remove all" closes up gap whitespace; it means nothing for the others.
+    var html = '<div class="lint-head' + (worst !== 'blocked' ? ' lint-head--' + worst : '') + '">' +
+      lintSummary(n, ' blocked rule', ' blocked rules').join(' · ') +
+      (n.advisory ? '<button type="button" class="lint-fix" id="lint-fix-all">Remove ' +
+        (n.advisory === 1 ? 'gap' : 'all ' + n.advisory + ' gaps') + '</button>' : '') +
       '</div>';
     lintIssues.forEach(function (it, i) {
-      html += '<button type="button" class="lint-item' + (it.severity === 'advisory' ? ' lint-item--advisory' : '') +
+      html += '<button type="button" class="lint-item' + (it.severity !== 'blocked' ? ' lint-item--' + it.severity : '') +
         '" data-issue="' + i + '">' +
         // Titles quote the offending markup, e.g. `<button>`, so escape first
         // and only then turn the backticks into <code>.
@@ -2641,15 +2658,17 @@
 
   $('#copy-css').addEventListener('click', function () {
     copy(state.code);
-    var blocked = lintIssues.filter(function (it) { return it.severity !== 'advisory'; }).length;
-    var advisory = lintIssues.length - blocked;
-    reportToHost('css_copied', blocked_label(blocked));
+    var n = lintCounts();
+    reportToHost('css_copied', blocked_label(n.blocked));
     var msg;
-    if (blocked) {
-      msg = 'Copied — but ' + blocked + ' thing' + (blocked > 1 ? 's' : '') + ' in it will be stripped by JanitorAI';
-    } else if (advisory) {
-      msg = 'Copied — but ' + advisory + ' spot' + (advisory > 1 ? 's show' : ' shows') +
+    if (n.blocked) {
+      msg = 'Copied — but ' + n.blocked + ' thing' + (n.blocked > 1 ? 's' : '') + ' in it will be stripped by JanitorAI';
+    } else if (n.advisory) {
+      msg = 'Copied — but ' + n.advisory + ' spot' + (n.advisory > 1 ? 's show' : ' shows') +
         ' an extra gap, see the layout warning beside the code';
+    } else if (n.markdown) {
+      msg = 'Copied — but JanitorAI\'s Markdown will rewrite ' + n.markdown + ' line' + (n.markdown > 1 ? 's' : '') +
+        ', see the warnings beside the code';
     } else {
       msg = 'Copied. Paste into JanitorAI → profile settings → About Me.';
     }

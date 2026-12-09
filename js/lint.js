@@ -452,6 +452,141 @@
     return issues;
   }
 
+  // --------------------------------------------------------------- MARKDOWN
+  //
+  // JanitorAI runs the About Me through Markdown (CommonMark + GFM) before it
+  // renders it; the preview injects it raw. HTML survives Markdown only where
+  // CommonMark says a line is an "HTML block" — anywhere else the line is a
+  // paragraph, wrapped in <p>, with its * _ ~ ` read as formatting. So a design
+  // can look right here and come apart live (found 2026-12-09: a readme with
+  // blank lines in it became a heading and a list; a line starting with <b>
+  // was wrapped in <p>). This walks the document the way CommonMark decides
+  // that. Nothing is stripped, so it is its own severity, `markdown`: never
+  // removed from the preview, never counted as blocked. The workshop's
+  // tools/markdown.mjs is the same walk.
+  //
+  //   - A block must start with a block-level tag (CommonMark's type-6 list)
+  //     or be one complete tag alone on its line. Anything else is a paragraph.
+  //   - A blank line ends an HTML block. With an element still open, what
+  //     follows is read as Markdown.
+  //   - Four spaces (or a tab) at the start of a block make a code block.
+  //   - <style>, <script>, <pre>, <textarea> and <!-- comments --> stay raw,
+  //     blank lines and all, until they close.
+
+  var MD_BLOCK = {};
+  ('address article aside base basefont blockquote body caption center col colgroup dd details dialog ' +
+   'dir div dl dt fieldset figcaption figure footer form frame frameset h1 h2 h3 h4 h5 h6 head header ' +
+   'hr html iframe legend li link main menu menuitem nav noframes ol optgroup option p param search ' +
+   'section summary table tbody td tfoot th thead title tr track ul').split(' ')
+    .forEach(function (t) { MD_BLOCK[t] = 1; });
+  var MD_VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1,
+    meta: 1, param: 1, source: 1, track: 1, wbr: 1 };
+  var MD_RAW = /^<(script|pre|style|textarea)(\s|>|$)/i;
+  var MD_RAW_END = /<\/(script|pre|style|textarea)>/i;
+  /* One complete open or closing tag, nothing else on the line (type 7). */
+  var MD_ALONE = /^<\/?[a-zA-Z][\w-]*(\s+[a-zA-Z_:][\w.:-]*(\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>\s*$/;
+  var MD_TAG = /<(\/?)([a-zA-Z][\w-]*)[^>]*?(\/?)>/g;
+
+  /* Elements left open by this line: opening tags minus closing ones. */
+  function openDepth(text) {
+    var depth = 0, m;
+    MD_TAG.lastIndex = 0;
+    while ((m = MD_TAG.exec(text))) {
+      if (MD_VOID[m[2].toLowerCase()] || m[3]) continue;
+      depth += m[1] ? -1 : 1;
+    }
+    return depth;
+  }
+
+  /* What Markdown makes of a line that is not HTML, for the issue's title. */
+  function paragraphTitle(text) {
+    if (/^#{1,6}(\s|$)/.test(text)) return 'Markdown turns this line into a heading';
+    if (/^([-*+]|\d{1,9}[.)])(\s|$)/.test(text)) return 'Markdown turns this line into a list';
+    if (/^>/.test(text)) return 'Markdown turns this line into a quote';
+    return 'Markdown wraps this line in `<p>` and reads `* _ ~` in it as formatting';
+  }
+
+  function analyseMarkdown(payload) {
+    var issues = [];
+    var block = null;     // { raw: RegExp } until a raw block closes; { depth } in an HTML block; { para } in a paragraph
+    var offset = 0;
+
+    function report(n, start, end, title, hint) {
+      issues.push({ line: n, start: start, end: end, severity: 'markdown', title: title, hint: hint,
+        context: 'JanitorAI\'s Markdown pass' });
+    }
+
+    payload.split('\n').forEach(function (raw, i) {
+      var n = i + 1;
+      var at = offset;
+      offset += raw.length + 1;
+      var line = raw.replace(/\r$/, '');
+      var blank = /^\s*$/.test(line);
+
+      if (block && block.raw) {
+        if (block.raw.test(line)) block = null;
+        return;
+      }
+      if (block && block.para) {
+        // A paragraph runs on until a blank line or a line that may interrupt
+        // it — which a lone tag (type 7) and an indented line may not.
+        var t = line.replace(/^ {0,3}/, '');
+        var opener = /^<\/?([a-zA-Z][\w-]*)(\s|\/?>|$)/.exec(t);
+        var interrupts = MD_RAW.test(t) || /^<!--/.test(t) || (opener && MD_BLOCK[opener[1].toLowerCase()]);
+        if (blank) { block = null; return; }
+        if (!interrupts) return;
+        block = null;
+      }
+      if (block) {
+        if (blank) {
+          if (block.depth > 0) {
+            report(n, at, at + line.length,
+              'Blank line inside an element: Markdown ends the HTML here',
+              'What follows is read as Markdown — text becomes paragraphs, indented lines a code ' +
+              'block. Take the blank line out, or put an HTML comment on it.');
+          }
+          block = null;
+        } else {
+          block.depth += openDepth(line);
+        }
+        return;
+      }
+
+      if (blank) return;
+      var indent = /^( {4,}|\t)[ \t]*/.exec(line);
+      if (indent) {
+        report(n, at, at + indent[0].length,
+          'Indented four spaces where a new block starts: Markdown shows this as a code block',
+          'It starts a new block (after a blank line, or after a <style> or comment that just ' +
+          'closed), where four spaces mean code. Start the line at the margin.');
+        return;
+      }
+      var lead = line.length - line.replace(/^ +/, '').length;
+      var text = line.slice(lead);
+      if (/^<!--/.test(text)) {
+        if (text.indexOf('-->') === -1) block = { raw: /-->/ };
+        return;
+      }
+      if (MD_RAW.test(text)) {
+        if (!MD_RAW_END.test(text)) block = { raw: MD_RAW_END };
+        return;
+      }
+      var tag = /^<\/?([a-zA-Z][\w-]*)(\s|\/?>|$)/.exec(text);
+      if ((tag && MD_BLOCK[tag[1].toLowerCase()]) || MD_ALONE.test(text)) {
+        block = { depth: openDepth(text) };
+        return;
+      }
+      // Underline the first tag or word: the whole line would hide any other
+      // finding on it.
+      var first = /^(<[^>]*>|\S+)/.exec(text)[0];
+      report(n, at + lead, at + lead + first.length, paragraphTitle(text),
+        'JanitorAI only leaves a line alone when it starts with a block tag (`<div>`, `<p>`, ' +
+        '`<section>`, `<details>`…) or is one tag on its own. Start it with one, or move it inside one.');
+      block = { para: true };
+    });
+    return issues;
+  }
+
   /* Reports disabled elements, ignoring anything inside a <style> block. */
   function analyseHtml(payload) {
     var blocks = global.JaiPayload.styleBlocks(payload);
@@ -512,7 +647,13 @@
       kept.push(it);
       covered = Math.max(covered, it.cutEnd != null ? it.cutEnd : it.end);
     });
-    return kept;
+    // Markdown findings are about lines, not constructs: they stay out of the
+    // overlap pass above, so one can never hide a blocked element on its line.
+    // On a tie the blocked one sorts first and is the one the editor paints.
+    var rank = { blocked: 0, advisory: 1, markdown: 2 };
+    return kept.concat(analyseMarkdown(payload)).sort(function (a, b) {
+      return a.start - b.start || (rank[a.severity] || 0) - (rank[b.severity] || 0);
+    });
   }
 
   /*
@@ -522,8 +663,9 @@
    */
   function sanitisePayload(payload) {
     // Advisory issues (see analyseSpacing) flag whitespace the preview should
-    // keep rendering exactly as JanitorAI would — nothing here gets removed.
-    var issues = analysePayload(payload).filter(function (it) { return it.severity !== 'advisory'; });
+    // keep rendering exactly as JanitorAI would, and Markdown ones flag lines
+    // JanitorAI rewrites rather than strips — neither gets removed here.
+    var issues = analysePayload(payload).filter(function (it) { return it.severity === 'blocked'; });
     var out = payload;
     for (var i = issues.length - 1; i >= 0; i--) {
       var it = issues[i];
@@ -548,6 +690,7 @@
     sanitise: sanitise,
     analyseHtml: analyseHtml,
     analyseSpacing: analyseSpacing,
+    analyseMarkdown: analyseMarkdown,
     analysePayload: analysePayload,
     sanitisePayload: sanitisePayload,
     blockedHtml: BLOCKED_HTML,

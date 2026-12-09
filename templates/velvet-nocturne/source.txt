@@ -66,21 +66,18 @@
     </div>
     <span>SELECT A SEAL</span>
   </div>
-
   <details open>
     <summary><b>01</b> About the author <i>+</i></summary>
     <div class="vn-detail-body">
       <p>Use this panel for a longer biography, writing preferences, update information, or your approach to bots and roleplay.</p>
     </div>
   </details>
-
   <details>
     <summary><b>02</b> Boundaries &amp; warnings <i>+</i></summary>
     <div class="vn-detail-body">
       <p>List content notes, interaction boundaries, AI disclaimers, and anything visitors should know before starting a chat.</p>
     </div>
   </details>
-
   <details>
     <summary><b>03</b> Recommendations <i>+</i></summary>
     <div class="vn-detail-body">

@@ -9,6 +9,18 @@ Add an entry in the same pull request as the change. A heading is the date and
 a short title, `## 2026-09-09 — Title`, followed by one to three short
 paragraphs.
 
+## 2026-12-09 — The code checker now knows JanitorAI reads your About Me as Markdown
+
+JanitorAI runs the About Me through Markdown before it shows it, which the
+preview does not. A line that starts with something other than a block tag
+(`<div>`, `<p>`, `<section>`…) gets wrapped in a paragraph, a blank line inside
+an element ends the HTML there, and four spaces of indentation turn a line into
+a code block. The checker beside the code now points at those lines in blue:
+nothing is stripped, but the page comes out different from the preview.
+
+Field Notes, Velvet Nocturne, Starfall and the Operator terminal had lines like
+that and are fixed; they look the same as before.
+
 ## 2026-12-09 — New: Bio Studio, for your bots' descriptions
 
 A sister app for the page your bot is listed with. Build a description from

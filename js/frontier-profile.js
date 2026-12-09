@@ -331,22 +331,22 @@
     var html = [];
 
     // The keys: what every link in the interface points at.
-    html.push('<span class="fp-key" id="fp-home"></span><span class="fp-key" id="fp-roster"></span>' +
-      '<span class="fp-key" id="fp-dossier"></span><span class="fp-key" id="fp-network"></span><span class="fp-key" id="fp-log"></span>');
+    html.push('<div class="fp-key" id="fp-home"></div><div class="fp-key" id="fp-roster"></div>' +
+      '<div class="fp-key" id="fp-dossier"></div><div class="fp-key" id="fp-network"></div><div class="fp-key" id="fp-log"></div>');
     // fp-k-N on a key says "this one opens file N", whichever way it was reached.
-    list.forEach(function (f, i) { html.push('<span class="fp-key fp-key-op fp-k-' + (i + 1) + '" id="fp-op-' + (i + 1) + '"></span>'); });
+    list.forEach(function (f, i) { html.push('<div class="fp-key fp-key-op fp-k-' + (i + 1) + '" id="fp-op-' + (i + 1) + '"></div>'); });
     // A key per tag the roster can be narrowed by.
     var sieve = filters(files);
-    sieve.forEach(function (t) { html.push('<span class="fp-key fp-key-tag" id="fp-tag-' + t.n + '"></span>'); });
+    sieve.forEach(function (t) { html.push('<div class="fp-key fp-key-tag" id="fp-tag-' + t.n + '"></div>'); });
     // Recruitment: a key per pool (which pool is chosen), and a key per pool
     // and character (the draw: that character, reached from that pool).
     var draws = pools(files, o);
     var rank = ranks(list);
     draws.forEach(function (p) {
-      html.push('<span class="fp-key fp-key-pool" id="fp-pool-' + p.key + '"></span>');
+      html.push('<div class="fp-key fp-key-pool" id="fp-pool-' + p.key + '"></div>');
       p.members.forEach(function (n) {
         // fp-kr-N: the rank about to be drawn, which the sequence dresses for.
-        html.push('<span class="fp-key fp-key-pull fp-kp-' + p.key + ' fp-k-' + n + ' fp-kr-' + rank[n - 1] + '" id="fp-pull-' + p.key + '-' + n + '"></span>');
+        html.push('<div class="fp-key fp-key-pull fp-kp-' + p.key + ' fp-k-' + n + ' fp-kr-' + rank[n - 1] + '" id="fp-pull-' + p.key + '-' + n + '"></div>');
       });
     });
 

@@ -25,6 +25,8 @@
   --danger-soft: rgba(255, 122, 107, 0.12);
   --warn: #fbbf24;
   --warn-soft: rgba(251, 191, 36, 0.12);
+  --note: #7cc4fa;          /* rewritten by JanitorAI's Markdown: not stripped, not a gap */
+  --note-soft: rgba(124, 196, 250, 0.12);
   --ok: #4ade80;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -497,8 +499,9 @@ a.btn { text-decoration: none; }
   user-select: none;
   border-right: 1px solid var(--line-soft);
 }
-.gutter div.has-issue { color: var(--danger); font-weight: 500; }
+.gutter div.has-blocked { color: var(--danger); font-weight: 500; }
 .gutter div.has-advisory { color: var(--warn); font-weight: 500; }
+.gutter div.has-markdown { color: var(--note); font-weight: 500; }
 .editor-scroll { flex: 1; position: relative; overflow: auto; min-width: 0; }
 
 .highlight, #css-input {
@@ -569,6 +572,15 @@ a.btn { text-decoration: none; }
   background: var(--warn-soft);
   border-radius: 2px;
 }
+/* Markdown: JanitorAI rewrites the line (wraps it in <p>, ends the HTML, makes
+ * it a code block). Nothing is stripped, so neither red nor amber. A blank
+ * line has nothing to underline; the gutter number carries it. */
+.tok-markdown {
+  text-decoration: underline wavy var(--note);
+  text-underline-offset: 3px;
+  background: var(--note-soft);
+  border-radius: 2px;
+}
 
 /* Issues sit beside the code rather than under it: the dock is wide and short. */
 .lint {
@@ -587,6 +599,7 @@ a.btn { text-decoration: none; }
   color: var(--danger);
 }
 .lint-head--advisory { color: var(--warn); }
+.lint-head--markdown { color: var(--note); }
 .lint-fix {
   margin-left: auto;
   padding: 3px 8px;
@@ -604,9 +617,11 @@ a.btn { text-decoration: none; }
 }
 .lint-item:hover { background: var(--danger-soft); }
 .lint-item--advisory:hover { background: var(--warn-soft); }
+.lint-item--markdown:hover { background: var(--note-soft); }
 .lint-title { font-size: 12px; color: var(--text); }
 .lint-title code { font-family: var(--mono); font-size: 11px; color: #ffb4a8; }
 .lint-item--advisory .lint-title code { color: #fde68a; }
+.lint-item--markdown .lint-title code { color: #bfe3ff; }
 .lint-meta { font: 400 10.5px/1.4 var(--mono); color: var(--text-faint); margin-top: 2px; }
 .lint-hint { font-size: 11.5px; line-height: 1.5; color: var(--text-dim); margin-top: 4px; }
 
@@ -653,6 +668,7 @@ a.btn { text-decoration: none; }
 .status-lint.is-clean { color: var(--ok); }
 .status-lint.is-blocked { color: var(--danger); }
 .status-lint.is-advisory { color: var(--warn); }
+.status-lint.is-markdown { color: var(--note); }
 .status-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status-spacer { flex: 1; }
 

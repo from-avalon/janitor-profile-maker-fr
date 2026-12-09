@@ -129,8 +129,8 @@
     var stars = pulls(files);
     if (!stars.length) return fallback || '';
     var html = '';
-    for (var k = 1; k <= stars.length; k++) html += '<span class="sf-key sf-key-pull" id="sf-pull-' + k + '"></span>';
-    html += '<span class="sf-key sf-key-pull" id="sf-pull-10"></span>';
+    for (var k = 1; k <= stars.length; k++) html += '<div class="sf-key sf-key-pull" id="sf-pull-' + k + '"></div>';
+    html += '<div class="sf-key sf-key-pull" id="sf-pull-10"></div>';
 
     stars.forEach(function (c, i) {
       var line = lineOf(c);

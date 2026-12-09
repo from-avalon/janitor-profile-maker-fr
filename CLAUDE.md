@@ -212,6 +212,13 @@ a whitespace-only text node between two inline-level siblings still renders as a
 gap — reported as a separate, amber "advisory" severity so it's never confused
 with something that gets removed.
 
+`analyseMarkdown` is a third severity, blue `markdown`: JanitorAI runs the About
+Me through Markdown (CommonMark) first, so a line that does not open with a
+block tag becomes a `<p>`, a blank line inside an element ends the HTML, and a
+block indented four spaces becomes code. The preview does not do this, so the
+check is the only warning. Neither advisory nor markdown findings are removed
+by `sanitisePayload`. The workshop's `tools/markdown.mjs` is the same walk.
+
 ## Analytics
 
 GA4, measurement ID `G-JEZXRSPHC3` — the shared *Avalon Tools* property; this

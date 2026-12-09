@@ -9,7 +9,7 @@
   that shine when pointed at.
 
   No script runs on JanitorAI, so every screen is CSS: the tabs and the wish
-  are links to tiny fixed "keys" (the sf-key spans), and the stylesheet shows
+  are links to tiny fixed "keys" (the sf-key divs), and the stylesheet shows
   whichever screen's key was clicked last.
 
   Everything in the copy below is placeholder. Retype it; the avatar, name,
@@ -26,7 +26,7 @@
 <!-- @jai:component intro:end -->
 
 <!-- @jai:component stage:start -->
-<span class="sf-key" id="sf-home"></span><span class="sf-key" id="sf-traveler"></span><span class="sf-key" id="sf-details"></span><span class="sf-key" id="sf-party"></span>
+<div class="sf-key" id="sf-home"></div><div class="sf-key" id="sf-traveler"></div><div class="sf-key" id="sf-details"></div><div class="sf-key" id="sf-party"></div>
 <nav class="sf-nav" aria-label="Screens"><a class="sf-tab sf-tab-wish" href="#sf-home"><i></i>Event Wish</a><a class="sf-tab sf-tab-traveler" href="#sf-traveler"><i></i>Traveler</a><a class="sf-tab sf-tab-details" href="#sf-details"><i></i>Details</a><a class="sf-tab sf-tab-party" href="#sf-party"><i></i>Party</a><a class="sf-tab sf-tab-archive" href="#profile-tabs"><i></i>Archive</a></nav>
 <!-- @jai:component stage:end -->
 
@@ -45,7 +45,7 @@
 <!-- @jai:component banner:end -->
 
 <!-- @jai:component pulls:start -->
-<span class="sf-key sf-key-pull" id="sf-pull-1"></span><span class="sf-key sf-key-pull" id="sf-pull-2"></span><span class="sf-key sf-key-pull" id="sf-pull-3"></span><span class="sf-key sf-key-pull" id="sf-pull-10"></span>
+<div class="sf-key sf-key-pull" id="sf-pull-1"></div><div class="sf-key sf-key-pull" id="sf-pull-2"></div><div class="sf-key sf-key-pull" id="sf-pull-3"></div><div class="sf-key sf-key-pull" id="sf-pull-10"></div>
 <div class="sf-pull sf-pull-1"><i class="sf-pull-sky"></i><i class="sf-meteor"></i><i class="sf-flash"></i><a class="sf-pull-close" href="#sf-home">Close ✕</a><div class="sf-result"><i class="sf-result-rays"></i><div class="sf-result-art"><span class="sf-art-sigil">✦</span></div><div class="sf-result-info"><div class="sf-result-tag">New · 5-star character</div><h3>Your star character</h3><div class="sf-result-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><p>One line that sells them. Put their picture in the frame with an img tag.</p><div class="sf-result-actions"><a class="sf-btn sf-btn-gold" href="#">Chat now</a><a class="sf-btn" href="#sf-home">Wish again</a></div></div></div></div>
 <div class="sf-pull sf-pull-2"><i class="sf-pull-sky"></i><i class="sf-meteor"></i><i class="sf-flash"></i><a class="sf-pull-close" href="#sf-home">Close ✕</a><div class="sf-result"><i class="sf-result-rays"></i><div class="sf-result-art"><span class="sf-art-sigil">☾</span></div><div class="sf-result-info"><div class="sf-result-tag">New · 5-star character</div><h3>A second favourite</h3><div class="sf-result-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><p>One line that sells them.</p><div class="sf-result-actions"><a class="sf-btn sf-btn-gold" href="#">Chat now</a><a class="sf-btn" href="#sf-home">Wish again</a></div></div></div></div>
 <div class="sf-pull sf-pull-3"><i class="sf-pull-sky"></i><i class="sf-meteor"></i><i class="sf-flash"></i><a class="sf-pull-close" href="#sf-home">Close ✕</a><div class="sf-result"><i class="sf-result-rays"></i><div class="sf-result-art"><span class="sf-art-sigil">❖</span></div><div class="sf-result-info"><div class="sf-result-tag">New · 5-star character</div><h3>And a third</h3><div class="sf-result-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><p>One line that sells them.</p><div class="sf-result-actions"><a class="sf-btn sf-btn-gold" href="#">Chat now</a><a class="sf-btn" href="#sf-home">Wish again</a></div></div></div></div>

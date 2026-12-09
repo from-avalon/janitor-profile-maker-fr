@@ -1016,12 +1016,18 @@ async function canvasChecks(page, preview) {
   // document the way inserting does, and the linter must have nothing to say.
   // Also: tokens all resolved, ids unique, and every shared class named (an
   // unnamed one would be styled in place of the element's own class) and styled.
+  // An element whose root is inline (a link, a chip) cannot open a Markdown
+  // block of its own: alone on a line at the top level JanitorAI wraps it in
+  // <p>, and saying so is the linter's job. Those are checked inside a plain
+  // container, which is where they are used; everything else at the top level.
   const library = await page.evaluate(() => {
     const B = window.JaiBlocks, L = window.JaiLint, P = window.JaiPayload, M = window.JaiMarkup;
     const problems = [];
+    let inline = 0;
     for (const block of B.list) {
       const given = B.tokens(block, P.STARTER);
-      const html = B.instantiate(block, P.STARTER, given);
+      let html = B.instantiate(block, P.STARTER, given);
+      if (L.analyseMarkdown(P.STARTER + html + '\n').length) { html = '<div>' + html + '</div>'; inline++; }
       const doc = P.editCss(P.STARTER + html + '\n', (css) => B.addCss(css, block, given));
       const parsed = M.parse(doc);
       const ids = parsed.nodes.map((n) => M.attrValue(n, 'id')).filter(Boolean);
@@ -1037,9 +1043,29 @@ async function canvasChecks(page, preview) {
       ];
       if (found.length) problems.push(block.id + ': ' + found.join('; '));
     }
-    return { count: B.list.length, problems, animations: B.animations.map((a) => a.id) };
+    return { count: B.list.length, problems, inline, animations: B.animations.map((a) => a.id) };
   });
   if (library.problems.length) fail(`library elements are not JanitorAI-safe:\n    ${library.problems.join('\n    ')}`);
+  // Most of the library is block-level; a jump here means a block-level element lost its root.
+  if (library.inline > 6) fail(`${library.inline} library elements cannot open a Markdown block of their own`);
+
+  // JanitorAI's Markdown pass: what it rewrites is reported on the right
+  // line, as its own severity, and never removed from the preview.
+  const markdown = await page.evaluate(() => {
+    const L = window.JaiLint;
+    const lines = (doc) => L.analysePayload(doc).filter((i) => i.severity === 'markdown').map((i) => i.line).join(',');
+    // A blank line inside an element (3), a line opening with <b> (7), four
+    // spaces where a block starts (9).
+    const sample = '<div class="a">\n  <p>one</p>\n\n  <p>two</p>\n</div>\n\n<b id="m"></b><div>x</div>\n\n    <div>code</div>\n';
+    return {
+      sample: lines(sample),
+      raw: lines('<style>\n.a { color: red; }\n\n.b { color: blue; }\n</style>\n<!--\n\nnote\n-->\n<img src="x.png">\n<div>\nok\n</div>\n'),
+      kept: L.sanitisePayload(sample) === sample,
+    };
+  });
+  if (markdown.sample !== '3,7,9' || markdown.raw !== '' || !markdown.kept) {
+    fail(`the Markdown check is off (${JSON.stringify(markdown)})`);
+  }
   if (library.count < 40) fail(`the element library shrank to ${library.count}`);
   const motionTile = await page.evaluate(() => !!document.querySelector('#insert-list .insert-tile[data-block="tabs"]') &&
     !!document.querySelector('#animation-list [data-animation="bounce"]'));
