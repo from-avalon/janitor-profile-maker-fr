@@ -1,0 +1,2391 @@
+<!--
+  RETRO DESKTOP · v0.4.0
+  Paste this entire document into JanitorAI's About Me field.
+
+  A late-90s desktop: a teal screen, your profile as a grey window with a
+  title bar and a menu, every character card a window of its own, and a
+  taskbar with a Start menu. Nothing here is hardcoded: the avatar, name,
+  counts, Follow button and the whole character list are JanitorAI's own,
+  restyled, so new bots show up as windows on their own.
+
+  Retype the text in the windows, the links in the Start menu and the
+  buttons. Try the Start menu's "Shut Down...", then click the black screen
+  to switch it back on.
+
+  STARTING UP. The page boots like an old PC: a BIOS screen counting its
+  memory, then a splash screen, then the desktop. About five seconds; a click
+  skips it, and it is skipped for anyone who prefers reduced motion. Retype
+  the BIOS lines and the splash's name in the boot part.
+
+  THE DESKTOP. Icons on the left open windows: My Profile, My Characters
+  (JanitorAI's own list, live), a diary, notes and the Recycle Bin. A
+  window's ✕ (or _) closes it, leaving the bare desktop; an icon opens it
+  again. The menu bar and the taskbar open the same ones. A window of your
+  own is one line,
+  <div class="rd-page"><b id="rd-p-NAME" class="rd-page-mark"></b>…</div>
+  and a link to "#rd-p-NAME" opens it. To add one, copy the notes part,
+  change NAME in the id and in its links, and add an icon for it.
+  "#rd-home" goes back to the profile, "#rd-w-chars" opens the characters,
+  "#rd-desk" closes everything.
+
+  KEEP EACH ELEMENT ON ONE LINE. JanitorAI reads the About Me as Markdown
+  first: a blank line inside an element ends the HTML there, and a line that
+  starts with anything but a block tag (<div>, <p>…) is wrapped in <p>. For
+  a new line inside text, write <br>.
+-->
+
+<!-- @jai:component boot:start -->
+<div class="rd-boot"><a class="rd-boot-skip" href="#rd-home"><span class="rd-post"><span class="rd-post-logo">RetroBIOS v4.51 · (C) 1998</span><span>CPU: 233 MHz</span><span>Memory Test: <b class="rd-mem"></b></span><span>Detecting Primary Master ... BOTS.HDD</span><span>Detecting Primary Slave ... CD-ROM</span><span>Loading desktop ...<i class="rd-cursor"></i></span><span class="rd-post-hint">Click anywhere to skip</span></span><span class="rd-splash"><span class="rd-splash-logo"></span><span class="rd-splash-word">Desktop<em>98</em></span><span class="rd-splash-sub">Starting up...</span><span class="rd-splash-bar"></span></span></a></div>
+<!-- @jai:component boot:end -->
+
+<!-- @jai:component desktop:start -->
+<div class="rd-icons"><b id="rd-w-chars" class="rd-anchor"></b><a class="rd-icon rd-i-pc" href="#rd-home"><i></i><span>My Profile</span></a><a class="rd-icon rd-i-folder" href="#rd-w-chars"><i></i><span>My Characters</span></a><a class="rd-icon rd-i-web" href="#rd-p-diary"><i></i><span>diary.htm</span></a><a class="rd-icon rd-i-note" href="#rd-p-notes"><i></i><span>notes.txt</span></a><a class="rd-icon rd-i-bin" href="#rd-p-bin"><i></i><span>Recycle Bin</span></a></div>
+<!-- @jai:component desktop:end -->
+
+<!-- @jai:component window:start -->
+<div class="rd-title"><b id="rd-home" class="rd-anchor"></b><b id="rd-desk" class="rd-anchor"></b><span class="rd-title-icon"></span><span class="rd-title-text">about_me.txt - Profile</span><a class="rd-ctl" href="#rd-desk">_</a><span class="rd-ctl">□</span><a class="rd-ctl rd-ctl-x" href="#rd-desk">✕</a></div>
+<div class="rd-menubar"><a href="#rd-home"><span class="rd-u">P</span>rofile</a><a href="#rd-p-diary"><span class="rd-u">D</span>iary</a><a href="#rd-p-notes"><span class="rd-u">N</span>otes</a><a href="#rd-w-chars"><span class="rd-u">C</span>haracters</a></div>
+<!-- @jai:component window:end -->
+
+<!-- @jai:component about:start -->
+<div class="rd-group rd-about rd-home"><span class="rd-legend">About</span><p>Hi, welcome to my desktop. Two or three lines about you go here: what you write, how often, and what visitors should expect from your bots.</p><p>Requests are open. Be nice to my characters.</p></div>
+<!-- @jai:component about:end -->
+
+<!-- @jai:component system:start -->
+<div class="rd-group rd-system rd-home"><span class="rd-legend">System</span><div class="rd-row"><span class="rd-key">Status:</span><span class="rd-field">Writing</span></div><div class="rd-row"><span class="rd-key">Genres:</span><span class="rd-field">Romance, horror, slice of life</span></div><div class="rd-row"><span class="rd-key">Next bot:</span><span class="rd-bar"><span class="rd-bar-fill"></span></span></div></div>
+<!-- @jai:component system:end -->
+
+<!-- @jai:component links:start -->
+<div class="rd-links rd-home"><a class="rd-btn" href="#">Discord</a><a class="rd-btn" href="#">Ko-fi</a><a class="rd-btn" href="#">Carrd</a></div>
+<!-- @jai:component links:end -->
+
+<!-- @jai:component diary:start -->
+<div class="rd-page"><b id="rd-p-diary" class="rd-page-mark"></b><span class="rd-page-title">diary.htm - My Diary</span><div class="rd-page-body rd-diary"><div class="rd-dy-head"><b>~*~ my little corner of the web ~*~</b><span>welcome!! sign my guestbook, no flaming pls</span></div><div class="rd-entry"><div class="rd-entry-date">Tuesday, December 9th, 2026</div><div class="rd-entry-subject">new bot soon!!</div><div class="rd-entry-meta"><span>current mood: <b>excited</b></span><span>current music: <b>whatever's on the radio</b></span></div><p>Write an entry here: what you are working on, a sneak peek, a thank-you to everyone who chatted this week. Short is fine.</p><div class="rd-entry-foot">posted 9:41 pm · <b>3 comments</b></div></div><div class="rd-entry"><div class="rd-entry-date">Sunday, December 7th, 2026</div><div class="rd-entry-subject">hello world</div><div class="rd-entry-meta"><span>current mood: <b>sleepy</b></span><span>current music: <b>dial-up noises</b></span></div><p>An older entry. Copy a whole entry block to add another; the newest goes at the top.</p><div class="rd-entry-foot">posted 2:13 am · <b>1 comment</b></div></div><div class="rd-dy-counter">you are visitor no. <span>000417</span></div></div></div>
+<!-- @jai:component diary:end -->
+
+<!-- @jai:component notes:start -->
+<div class="rd-page"><b id="rd-p-notes" class="rd-page-mark"></b><span class="rd-page-title">notes.txt - Notepad</span><div class="rd-page-body rd-notes">NOTES.TXT<br>=========<br><br>Thanks for stopping by. Some things to know:<br><br>* Requests: open. Message me on Discord.<br>* I write slow burns. Be patient with my bots.<br>* Reviews and comments make my day.<br><br>FAQ<br>---<br>Q: Can I use your bots in my own stories?<br>A: Ask first, credit me after.<br><br>Q: Will you take commissions?<br>A: Sometimes. Check the status on my profile.</div></div>
+<!-- @jai:component notes:end -->
+
+<!-- @jai:component bin:start -->
+<div class="rd-page"><b id="rd-p-bin" class="rd-page-mark"></b><span class="rd-page-title">Recycle Bin</span><div class="rd-page-body rd-bin"><div class="rd-bin-row rd-bin-head"><span>Name</span><span>Note</span></div><div class="rd-bin-row"><span><i></i>vampire_maid_v1.chr</span><span>rewrote her from scratch</span></div><div class="rd-bin-row"><span><i></i>space_pirates.txt</span><span>maybe one day</span></div><div class="rd-bin-row"><span><i></i>cursed_dating_sim.chr</span><span>too cursed, even for me</span></div><div class="rd-bin-foot">3 object(s) · bots that didn't make it, and ideas waiting their turn</div></div></div>
+<!-- @jai:component bin:end -->
+
+<!-- @jai:component credit:start -->
+<div class="rd-status"><span class="rd-pane">Retro Desktop · template by Sweepercom</span><span class="rd-pane rd-pane-end">Ready</span></div>
+<!-- @jai:component credit:end -->
+
+<!-- @jai:component taskbar:start -->
+<div class="rd-taskbar"><div class="rd-startwrap"><a class="rd-start" href="#rd-on"><span class="rd-logo"></span>Start</a><div class="rd-startmenu"><div class="rd-sm-side"><span>Desktop <b>98</b></span></div><div class="rd-sm-items"><a href="#">💬 Discord</a><a href="#">☕ Ko-fi</a><a href="#">📁 Carrd</a><span class="rd-sm-sep"></span><a href="#rd-off">⏻ Shut Down...</a></div></div></div><div class="rd-tasks"><a class="rd-task" href="#rd-home">about_me.txt</a><a class="rd-task" href="#rd-p-diary">diary.htm</a><a class="rd-task" href="#rd-p-notes">notes.txt</a><a class="rd-task" href="#rd-w-chars">Characters</a></div><div class="rd-tray">🔊 online</div><b id="rd-on" class="rd-anchor"></b><b id="rd-reboot" class="rd-anchor"></b></div>
+<div id="rd-off" class="rd-off"><a class="rd-off-text" href="#rd-reboot">It's now safe to turn off<br>your computer.</a></div>
+<!-- @jai:component taskbar:end -->
+
+<style>
+/* Every bevel is four inset shadows: a light edge and a dark edge, twice.
+   JanitorAI strips var(), so the same four values are written out wherever a
+   raised or sunken edge is drawn. Each part carries its own phone and
+   reduced-motion rules, so any one can be removed without leaving pieces. */
+
+/* @jai:component backdrop:start */
+html,
+body {
+  background: #008080;
+}
+
+.profile-background-effect-image {
+  display: none;
+}
+
+.pp-page-background {
+  background: #008080 !important;
+}
+/* @jai:component backdrop:end */
+
+/* @jai:component window:start */
+/* The profile window on the left, the character windows to its right. */
+.profile-page-flex {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  gap: 20px !important;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 14px 64px;
+}
+
+@media screen and (min-width: 62em) {
+  .profile-page-flex {
+    flex-direction: row !important;
+    align-items: flex-start;
+  }
+}
+
+/* The profile box is clamped three ways; resizing it means all three. Pinned,
+   so the character list takes the rest of the row instead of squeezing it.
+   The box itself is see-through: the window is drawn on the wrapper inside
+   it, so the desktop's icons can stand beside the window. */
+.pp-uc-background {
+  flex: 0 0 auto !important;
+  width: 400px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.profile-background-box-1,
+.profile-background-box-2,
+.profile-background-box-3 {
+  display: none;
+}
+
+.profile-info-wrapper-box {
+  padding: 3px !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #ffffff !important;
+}
+
+/* The avatar, name and counts are nested three deep, and About Me sits beside
+   them. Flattening the wrappers puts every piece, JanitorAI's and yours, on
+   one grid: the outer columns are the window's inner margin. */
+.profile-info-hstack,
+.profile-info-stack-inner,
+.pp-uc-about-me {
+  display: contents;
+}
+
+.profile-info-stack {
+  display: grid !important;
+  grid-template-columns: 8px 96px minmax(0, 1fr) 8px;
+  gap: 0 !important;
+  align-items: start;
+  position: relative;
+  color: #000000;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+  font-size: 13px;
+}
+
+.rd-title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 3px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.rd-title-icon {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  border: 1px solid #000000;
+  background: linear-gradient(#000080 0 4px, #ffffff 4px);
+}
+
+.rd-title-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rd-ctl {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 14px;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+}
+
+.rd-ctl-x {
+  margin-left: 2px;
+}
+
+.rd-menubar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  gap: 2px;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+/* The menu bar is the window's navigation: each item opens a page. The
+   colour is said again on hover, or JanitorAI turns the links purple. */
+.rd-menubar a,
+.rd-menubar a:hover {
+  padding: 2px 6px;
+  color: #000000;
+  text-decoration: none;
+}
+
+.rd-menubar a:hover {
+  background: #000080;
+  color: #ffffff;
+}
+
+/* The item for what is showing is pressed in. Profile is, while no page is. */
+.profile-page-flex:not(:has(.rd-page-mark:target, #rd-w-chars:target, #rd-desk:target)) .rd-menubar a[href="#rd-home"],
+.profile-page-flex:has(#rd-w-chars:target) .rd-menubar a[href="#rd-w-chars"] {
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff;
+}
+
+.rd-u {
+  text-decoration: underline;
+}
+
+a.rd-ctl,
+a.rd-ctl:hover {
+  color: #000000;
+  text-decoration: none;
+}
+
+/* PAGES. A link to "#rd-p-NAME" makes the mark inside that page the one
+   :target. The mark is inside the page, not beside it: JanitorAI's Markdown
+   wraps a line that starts with <b> in a <p>, which split a mark from its
+   page. A closed page has no box, so the page does not jump to it. While a page
+   is open, the window's own content (everything marked rd-home) and its
+   title step aside, and the page's title and body take their places on the
+   window's grid. */
+.rd-anchor,
+.rd-page-mark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.rd-page {
+  display: none;
+}
+
+.rd-page:has(> .rd-page-mark:target) {
+  display: contents;
+}
+
+.profile-info-stack:has(.rd-page-mark:target) .rd-home {
+  display: none;
+}
+
+.profile-info-stack:has(.rd-page-mark:target) .rd-title-text {
+  visibility: hidden;
+}
+
+/* A window of your own is its own program: the avatar, name, counts and
+   Follow belong to the profile window, and step aside too. */
+.profile-info-stack:has(.rd-page-mark:target) :is(.pp-uc-avatar-container, .profile-info-stack-inner-flex, .pp-uc-followers-count, .profile-badges, .pp-uc-member-since, .profile-info-stack-inner > button),
+.profile-info-stack:has(.rd-page-mark:target) > div:last-child {
+  display: none !important;
+}
+
+.rd-page-title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 1;
+  align-self: center;
+  min-width: 0;
+  margin: 0 64px 0 25px;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* A page is a white view that scrolls, like a browser's or Notepad's. */
+.rd-page-body {
+  grid-column: 2 / 4;
+  grid-row: 7;
+  max-height: 560px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  overflow: auto;
+  background: #ffffff;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* The avatar sits in a sunken white frame, drawn outside it with ordinary
+   shadows so the picture keeps its size. */
+.pp-uc-avatar-container {
+  grid-column: 2;
+  grid-row: 3 / span 4;
+  width: 96px !important;
+  height: 96px !important;
+  margin-top: 12px;
+  background: #ffffff;
+  box-shadow: -1px -1px #808080, 1px 1px #ffffff, -2px -2px #0a0a0a, 2px 2px #dfdfdf;
+}
+
+.pp-uc-avatar {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover;
+}
+
+.profile-info-stack-inner-flex {
+  grid-column: 3;
+  grid-row: 3;
+  min-width: 0;
+  margin: 12px 0 0 14px;
+}
+
+.pp-uc-title {
+  margin: 0;
+  overflow: hidden;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+}
+
+/* JanitorAI's counts set their own display font, so it is said on each. */
+.pp-uc-followers-count,
+.pp-uc-member-since {
+  grid-column: 3;
+  margin-left: 14px;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+}
+
+.pp-uc-followers-count {
+  grid-row: 4;
+  margin-top: 6px;
+}
+
+.profile-badges {
+  grid-column: 3;
+  grid-row: 5;
+  margin: 6px 0 0 14px;
+}
+
+.pp-uc-member-since {
+  grid-row: 6;
+  margin-top: 6px;
+  color: #404040 !important;
+}
+
+/* Follow and Options: only visitors have them. Both become push buttons. */
+.profile-info-stack > div:last-child {
+  grid-column: 2 / 4;
+  grid-row: 10;
+  margin: 14px 0 0;
+}
+
+.pp-uc-follow-button,
+.pp-uc-options-menu {
+  min-width: 84px;
+  height: 28px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+  transform: none !important;
+}
+
+.pp-uc-options-menu {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+}
+
+.pp-uc-follow-button::before,
+.pp-uc-follow-button::after {
+  display: none !important;
+}
+
+.pp-uc-follow-text,
+.pp-uc-options-menu span {
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+}
+
+.pp-uc-follow-button:active,
+.pp-uc-options-menu:active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080 !important;
+}
+
+/* Edit profile: only the owner has it. A push button like the others. */
+.profile-info-stack-inner > button,
+.profile-info-stack-inner > button:hover {
+  grid-column: 2 / 4;
+  grid-row: 11;
+  justify-self: start;
+  height: 28px !important;
+  margin-top: 14px;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+/* Customize (owner only) sits over the title bar's controls by default;
+   moved down to the right end of the menu bar. */
+.profile-info-stack > div:first-child {
+  top: 26px !important;
+  right: 6px !important;
+}
+
+.profile-info-stack > div:first-child button {
+  width: 22px !important;
+  min-width: 0 !important;
+  height: 20px !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  color: #000000 !important;
+}
+
+.profile-page-container-flex-box {
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+@media screen and (max-width: 61.99em) {
+  .pp-uc-background {
+    width: 100% !important;
+    max-width: 560px !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .profile-page-flex {
+    padding: 8px 6px 64px;
+  }
+
+  .profile-info-stack {
+    grid-template-columns: 8px 72px minmax(0, 1fr) 8px;
+  }
+
+  .pp-uc-avatar-container {
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  .pp-uc-title {
+    font-size: 17px !important;
+  }
+
+  .rd-page-body {
+    max-height: 440px;
+  }
+}
+/* @jai:component window:end */
+
+/* @jai:component boot:start */
+/* STARTING UP. One fixed layer over the whole page, header included, that
+   plays once when the page loads: a BIOS screen, a splash screen at 2s, and
+   at 4.4s it fades out and gets out of the way. It is a link to "#rd-home",
+   so a click skips it; once anything is targeted (a window opened) it is
+   gone for good. "#rd-reboot", where the Shut Down screen's click goes,
+   brings it back, and being shown again plays it from the start. */
+.rd-boot {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 99998;
+  display: flex;
+  overflow: hidden;
+  background: #000000;
+  animation: rd-boot-out .4s 4.4s forwards;
+}
+
+.pp-uc-about-me:has(:target) .rd-boot {
+  display: none;
+}
+
+.pp-uc-about-me:has(#rd-reboot:target) .rd-boot {
+  display: flex;
+}
+
+/* At the end it is see-through and folded to no height (top meets bottom),
+   so nothing in it can catch a click. */
+@keyframes rd-boot-out {
+  99% {
+    opacity: 0;
+    top: 0;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    top: 100%;
+  }
+}
+
+@keyframes rd-boot-in {
+  from {
+    visibility: hidden;
+  }
+}
+
+.rd-boot-skip,
+.rd-boot-skip:hover {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #c0c0c0;
+  text-decoration: none;
+  cursor: default;
+}
+
+/* The BIOS screen: grey text on black, one line at a time. */
+.rd-post {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 28px 32px;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.rd-post > span {
+  animation: rd-boot-in 1ms both;
+}
+
+.rd-post > span:nth-child(1) { animation-delay: .1s; }
+.rd-post > span:nth-child(2) { animation-delay: .35s; }
+.rd-post > span:nth-child(3) { animation-delay: .6s; }
+.rd-post > span:nth-child(4) { animation-delay: 1.15s; }
+.rd-post > span:nth-child(5) { animation-delay: 1.4s; }
+.rd-post > span:nth-child(6) { animation-delay: 1.65s; }
+.rd-post > span:nth-child(7) { animation-delay: .1s; }
+
+.rd-post-logo {
+  margin-bottom: 14px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.rd-post-hint {
+  margin-top: auto;
+  color: #808080;
+}
+
+/* The memory count runs up and stops at OK. */
+.rd-mem {
+  font-weight: 400;
+}
+
+.rd-mem::after {
+  content: "65536K OK";
+  animation: rd-mem .5s .6s both;
+}
+
+@keyframes rd-mem {
+  0% { content: "0K"; }
+  12% { content: "4096K"; }
+  25% { content: "8192K"; }
+  37% { content: "16384K"; }
+  50% { content: "24576K"; }
+  62% { content: "32768K"; }
+  75% { content: "49152K"; }
+  87% { content: "57344K"; }
+  100% { content: "65536K OK"; }
+}
+
+.rd-cursor {
+  display: inline-block;
+  width: .6em;
+  height: 2px;
+  margin-left: 4px;
+  background: #c0c0c0;
+  animation: rd-blink .5s steps(1) infinite;
+}
+
+@keyframes rd-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The splash screen: a sky with soft clouds, the logo, and the moving band
+   along the bottom. It lies over the BIOS screen, so it only has to appear. */
+.rd-splash {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: radial-gradient(30% 9% at 22% 24%, #ffffffcc, transparent 70%), radial-gradient(26% 7% at 74% 16%, #ffffffaa, transparent 70%), radial-gradient(34% 10% at 64% 78%, #ffffff99, transparent 70%), radial-gradient(22% 6% at 18% 70%, #ffffff88, transparent 70%), linear-gradient(#1f5fbf, #6fa8e8 55%, #bcd9f7);
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+  animation: rd-boot-in 1ms 2s both;
+}
+
+/* The logo: the taskbar's little monitor, large, with a window on its screen. */
+.rd-splash-logo {
+  position: relative;
+  width: 104px;
+  height: 76px;
+  margin-bottom: 30px;
+  border: 8px solid #c0c0c0;
+  background: linear-gradient(135deg, #20b2aa, #006060);
+  box-shadow: 0 0 0 2px #404040, inset 0 0 0 2px #404040, 8px 10px 0 #00000033;
+}
+
+.rd-splash-logo::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 40px;
+  height: 28px;
+  background: linear-gradient(#000080 0 6px, #c0c0c0 6px);
+  box-shadow: 1px 1px 0 #0a0a0a;
+}
+
+.rd-splash-logo::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: -32px;
+  height: 12px;
+  background: #c0c0c0;
+  box-shadow: 0 0 0 2px #404040;
+}
+
+.rd-splash-word {
+  color: #ffffff;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  text-shadow: 3px 3px 0 #00000055;
+}
+
+.rd-splash-word em {
+  margin-left: 4px;
+  color: #ffb000;
+  font-size: .55em;
+  font-style: normal;
+  vertical-align: super;
+}
+
+.rd-splash-sub {
+  color: #ffffff;
+  font-size: 14px;
+  text-shadow: 1px 1px 0 #00000066;
+}
+
+.rd-splash-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16px;
+  background: linear-gradient(90deg, #1f5fbf, #9fd0ff, #ffffff, #9fd0ff, #1f5fbf) 0 0 / 50% 100% repeat-x, #1f5fbf;
+  animation: rd-band 1.2s linear infinite;
+}
+
+@keyframes rd-band {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@media screen and (max-width: 48em) {
+  .rd-post {
+    padding: 18px 16px;
+    font-size: 12px;
+  }
+}
+
+/* Nobody who asked for less motion sits through a boot screen. */
+@media (prefers-reduced-motion: reduce) {
+  .rd-boot {
+    display: none !important;
+  }
+}
+/* @jai:component boot:end */
+
+/* @jai:component desktop:start */
+/* Icons stand in a column on the teal, left of the window: the profile box
+   is widened by the column and the icons are placed in it. The wrappers
+   between are taken out of the positioning chain so the icons are placed
+   against the profile box, not inside the window. */
+.pp-uc-background {
+  position: relative !important;
+  width: 508px !important;
+  padding-left: 108px !important;
+}
+
+.profile-info-wrapper-box,
+.profile-info-stack {
+  position: static !important;
+}
+
+.rd-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 96px;
+}
+
+.rd-icon,
+.rd-icon:hover {
+  display: grid;
+  grid-template-rows: 44px auto;
+  align-items: end;
+  justify-items: center;
+  width: 88px;
+  color: #ffffff;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.rd-icon span {
+  margin-top: 4px;
+  padding: 1px 3px;
+}
+
+.rd-icon i {
+  position: relative;
+  display: block;
+}
+
+/* Under the pointer, and for the window that is open, the icon is selected:
+   tinted blue, its label on navy with a dotted edge. */
+.rd-icon:hover i,
+.profile-page-flex:not(:has(.rd-page-mark:target, #rd-w-chars:target, #rd-desk:target)) .rd-icon[href="#rd-home"] i,
+.profile-page-flex:has(#rd-w-chars:target) .rd-icon[href="#rd-w-chars"] i {
+  filter: brightness(.7) sepia(1) hue-rotate(190deg) saturate(4);
+}
+
+.rd-icon:hover span,
+.profile-page-flex:not(:has(.rd-page-mark:target, #rd-w-chars:target, #rd-desk:target)) .rd-icon[href="#rd-home"] span,
+.profile-page-flex:has(#rd-w-chars:target) .rd-icon[href="#rd-w-chars"] span {
+  background: #000080;
+  outline: 1px dotted #ffff00;
+}
+
+/* The pictures, drawn with borders and gradients. A computer: */
+.rd-i-pc i {
+  width: 34px;
+  height: 26px;
+  margin-bottom: 8px;
+  border: 3px solid #c0c0c0;
+  background: linear-gradient(135deg, #20b2aa, #006060);
+  box-shadow: 0 0 0 1px #404040, inset 0 0 0 1px #404040;
+}
+
+.rd-i-pc i::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: -10px;
+  height: 5px;
+  background: #c0c0c0;
+  box-shadow: 0 0 0 1px #404040;
+}
+
+/* A folder with a tab: */
+.rd-i-folder i {
+  width: 36px;
+  height: 26px;
+  border: 1px solid #806010;
+  background: linear-gradient(#fff0a8, #e8c048);
+}
+
+.rd-i-folder i::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -7px;
+  width: 14px;
+  height: 6px;
+  border: 1px solid #806010;
+  border-bottom: 0;
+  background: #fff0a8;
+}
+
+/* A globe, for a web page: */
+.rd-i-web i {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #002060;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 62%, #2f9a3a 0 24%, transparent 25%), radial-gradient(ellipse at 70% 30%, #2f9a3a 0 17%, transparent 18%), radial-gradient(circle at 35% 35%, #a8dcff, #1060c0 60%, #003080);
+}
+
+/* A notepad, ruled, with a blue binding: */
+.rd-i-note i {
+  width: 28px;
+  height: 34px;
+  border: 1px solid #404040;
+  background: linear-gradient(#3060c0 0 6px, transparent 6px), repeating-linear-gradient(transparent 0 5px, #9aa4d0 5px 6px), #ffffff;
+}
+
+/* A ribbed bin with a lid: */
+.rd-i-bin i {
+  width: 26px;
+  height: 30px;
+  border: 1px solid #404040;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(90deg, #e4e4e4 0 3px, #9a9a9a 3px 4px);
+}
+
+.rd-i-bin i::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: -6px;
+  height: 3px;
+  border: 1px solid #404040;
+  background: #c0c0c0;
+}
+
+/* Owner only: Customize is now placed against the profile box, which starts
+   at the window's top edge. */
+.profile-info-stack > div:first-child {
+  top: 26px !important;
+  right: 6px !important;
+}
+
+/* MY CHARACTERS opens the character list on its own, as wide as the page:
+   the profile window folds away (to no height, so the icons, which are
+   placed outside it, stay) and the column keeps only the icons. */
+.profile-page-flex:has(#rd-w-chars:target) .pp-uc-background {
+  width: 108px !important;
+}
+
+.profile-page-flex:has(#rd-w-chars:target) .profile-info-wrapper-box {
+  height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+/* THE BARE DESKTOP. A window's ✕ or _ links to "#rd-desk": the profile
+   window folds away as it does for My Characters, and the character list
+   goes too, leaving the icons on the teal. Any icon opens its window again. */
+.profile-page-flex:has(#rd-desk:target) .pp-uc-background {
+  width: 108px !important;
+}
+
+.profile-page-flex:has(#rd-desk:target) .profile-info-wrapper-box {
+  height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+.profile-page-flex:has(#rd-desk:target) .profile-page-container-flex-box {
+  display: none !important;
+}
+
+/* An empty desktop is still a screen's worth of desktop. In pixels: the
+   studio's preview is as tall as the page, so a vh there is enormous. */
+.profile-page-flex:has(#rd-desk:target) {
+  min-height: 640px;
+}
+
+/* Phones: the icons are a row across the top instead. */
+@media screen and (max-width: 61.99em) {
+  .pp-uc-background {
+    width: 100% !important;
+    max-width: 560px !important;
+    padding-left: 0 !important;
+    padding-top: 84px !important;
+  }
+
+  .rd-icons {
+    right: 0;
+    flex-direction: row;
+    justify-content: center;
+    gap: 2px;
+    width: auto;
+  }
+
+  .rd-icon,
+  .rd-icon:hover {
+    width: 70px;
+    font-size: 11px;
+  }
+
+  .profile-info-stack > div:first-child {
+    top: 110px !important;
+  }
+
+  .profile-page-flex:has(#rd-w-chars:target) .pp-uc-background,
+  .profile-page-flex:has(#rd-desk:target) .pp-uc-background {
+    width: 100% !important;
+  }
+}
+/* @jai:component desktop:end */
+
+/* @jai:component about:start */
+/* A group box: an etched frame with its label cut into the top edge. */
+.rd-group {
+  grid-column: 2 / 4;
+  position: relative;
+  margin-top: 18px;
+  padding: 12px 10px 8px;
+  border: 1px solid #808080;
+  box-shadow: inset 1px 1px #ffffff, 1px 1px #ffffff;
+}
+
+.rd-legend {
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  padding: 0 4px;
+  background: #c0c0c0;
+  font-size: 12px;
+}
+
+.rd-about {
+  grid-row: 7;
+}
+
+.rd-about p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rd-about p:last-child {
+  margin-bottom: 0;
+}
+/* @jai:component about:end */
+
+/* @jai:component system:start */
+.rd-system {
+  grid-column: 2 / 4;
+  grid-row: 8;
+  position: relative;
+  margin-top: 18px;
+  padding: 12px 10px 8px;
+  border: 1px solid #808080;
+  box-shadow: inset 1px 1px #ffffff, 1px 1px #ffffff;
+}
+
+.rd-system .rd-legend {
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  padding: 0 4px;
+  background: #c0c0c0;
+  font-size: 12px;
+}
+
+.rd-row {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.rd-row:first-of-type {
+  margin-top: 0;
+}
+
+/* A sunken white field, like a read-only text box. */
+.rd-field {
+  min-height: 22px;
+  padding: 3px 6px;
+  background: #ffffff;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+
+.rd-bar {
+  display: block;
+  height: 22px;
+  padding: 4px;
+  background: #ffffff;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+
+/* The block progress bar: navy blocks with gaps. Change 64% to say how far
+   along the next bot is. It fills in steps, a block at a time. */
+.rd-bar-fill {
+  display: block;
+  width: 64%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px);
+  animation: rd-fill 2.4s steps(14, end) both;
+}
+
+@keyframes rd-fill {
+  from { width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-bar-fill {
+    animation: none;
+  }
+}
+/* @jai:component system:end */
+
+/* @jai:component links:start */
+.rd-links {
+  grid-column: 2 / 4;
+  grid-row: 9;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+/* The colour is said again on hover: JanitorAI turns hovered links purple. */
+.rd-btn,
+.rd-btn:hover {
+  min-width: 76px;
+  padding: 6px 12px;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  color: #000000;
+  font-size: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.rd-btn:active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+/* @jai:component links:end */
+
+/* @jai:component diary:start */
+/* An early-2000s online diary: a striped banner, entries under date bars,
+   the mood and the music, and a hit counter. */
+.rd-diary {
+  padding: 0;
+  font-family: Verdana, Tahoma, Geneva, sans-serif;
+  font-size: 12px;
+}
+
+.rd-dy-head {
+  padding: 14px 12px;
+  border-bottom: 1px dashed #8899cc;
+  background: repeating-linear-gradient(45deg, #e6ecff 0 6px, #f6f8ff 6px 12px);
+  text-align: center;
+}
+
+.rd-dy-head b {
+  display: block;
+  color: #cc3399;
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+  font-size: 16px;
+}
+
+.rd-dy-head span {
+  display: block;
+  margin-top: 4px;
+  color: #666699;
+  font-size: 11px;
+}
+
+.rd-entry {
+  margin: 12px;
+  border: 1px solid #99aadd;
+}
+
+.rd-entry-date {
+  padding: 3px 8px;
+  background: #ccd6f6;
+  color: #000080;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rd-entry-subject {
+  padding: 8px 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rd-entry-meta {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 10px 0;
+  color: #666666;
+  font-size: 11px;
+}
+
+.rd-entry-meta b {
+  color: #333333;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.rd-entry p {
+  margin: 8px 10px;
+  line-height: 1.55;
+}
+
+.rd-entry-foot {
+  padding: 4px 10px 6px;
+  border-top: 1px dotted #99aadd;
+  color: #666699;
+  font-size: 11px;
+  text-align: right;
+}
+
+.rd-dy-counter {
+  margin: 4px 12px 14px;
+  color: #666666;
+  font-size: 11px;
+  text-align: center;
+}
+
+.rd-dy-counter span {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 4px;
+  background: #000000;
+  color: #33ff33;
+  font-family: "Courier New", monospace;
+  letter-spacing: 2px;
+}
+
+/* While the diary is open, its menu item and its taskbar button are held. */
+.profile-page-flex:has(#rd-p-diary:target) .rd-menubar a[href="#rd-p-diary"] {
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff;
+}
+
+.profile-page-flex:has(#rd-p-diary:target) .rd-task[href="#rd-p-diary"] {
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  font-weight: 700;
+}
+.profile-page-flex:has(#rd-p-diary:target) .rd-icon[href="#rd-p-diary"] i {
+  filter: brightness(.7) sepia(1) hue-rotate(190deg) saturate(4);
+}
+
+.profile-page-flex:has(#rd-p-diary:target) .rd-icon[href="#rd-p-diary"] span {
+  background: #000080;
+  outline: 1px dotted #ffff00;
+}
+/* @jai:component diary:end */
+
+/* @jai:component notes:start */
+/* Notepad. Lines are broken with <br>: real line breaks would not survive
+   Markdown. Spaces are kept, so text can still be lined up. */
+.rd-notes {
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: break-spaces;
+}
+
+.profile-page-flex:has(#rd-p-notes:target) .rd-menubar a[href="#rd-p-notes"] {
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff;
+}
+
+.profile-page-flex:has(#rd-p-notes:target) .rd-task[href="#rd-p-notes"] {
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  font-weight: 700;
+}
+
+.profile-page-flex:has(#rd-p-notes:target) .rd-icon[href="#rd-p-notes"] i {
+  filter: brightness(.7) sepia(1) hue-rotate(190deg) saturate(4);
+}
+
+.profile-page-flex:has(#rd-p-notes:target) .rd-icon[href="#rd-p-notes"] span {
+  background: #000080;
+  outline: 1px dotted #ffff00;
+}
+/* @jai:component notes:end */
+
+/* @jai:component bin:start */
+/* The Recycle Bin: Explorer's details view, with column headers. Bots you
+   retired, ideas for later. */
+.rd-bin {
+  padding: 0;
+  font-size: 12px;
+}
+
+.rd-bin-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.rd-bin-row > span {
+  overflow: hidden;
+  padding: 3px 6px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rd-bin-head > span {
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+
+.rd-bin-row:not(.rd-bin-head):hover {
+  background: #000080;
+  color: #ffffff;
+}
+
+/* A little document icon before each name. */
+.rd-bin-row i {
+  display: inline-block;
+  width: 10px;
+  height: 12px;
+  margin-right: 6px;
+  border: 1px solid #404040;
+  background: linear-gradient(#ffffff, #dcdcdc);
+  vertical-align: -2px;
+}
+
+.rd-bin-foot {
+  margin-top: 8px;
+  padding: 4px 6px;
+  border-top: 1px solid #c0c0c0;
+  color: #404040;
+  font-size: 11px;
+}
+
+.profile-page-flex:has(#rd-p-bin:target) .rd-icon[href="#rd-p-bin"] i {
+  filter: brightness(.7) sepia(1) hue-rotate(190deg) saturate(4);
+}
+
+.profile-page-flex:has(#rd-p-bin:target) .rd-icon[href="#rd-p-bin"] span {
+  background: #000080;
+  outline: 1px dotted #ffff00;
+}
+/* @jai:component bin:end */
+
+/* @jai:component credit:start */
+/* The status bar: shallow sunken panes along the bottom of the window. */
+.rd-status {
+  grid-column: 1 / -1;
+  grid-row: 12;
+  display: flex;
+  gap: 2px;
+  margin-top: 14px;
+  font-size: 11px;
+}
+
+.rd-pane {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 5px;
+  box-shadow: inset -1px -1px #dfdfdf, inset 1px 1px #808080;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rd-pane-end {
+  flex: 0 0 64px;
+}
+/* @jai:component credit:end */
+
+/* @jai:component taskbar:start */
+/* Pinned to the bottom of the screen. No ancestor of About Me has a transform,
+   so fixed here means fixed to the window. */
+.rd-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 2px 3px;
+  background: #c0c0c0;
+  box-shadow: inset 0 1px #dfdfdf, inset 0 2px #ffffff;
+  color: #000000;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+  font-size: 12px;
+}
+
+.rd-startwrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.rd-start,
+.rd-start:hover {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px 0 5px;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  color: #000000;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* A tiny monitor drawn from borders, standing in for a logo. */
+.rd-logo {
+  position: relative;
+  width: 16px;
+  height: 11px;
+  border: 2px solid #404040;
+  background: linear-gradient(135deg, #008080, #20b2aa);
+  margin-bottom: 3px;
+}
+
+.rd-logo::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: -5px;
+  height: 2px;
+  background: #404040;
+}
+
+/* The menu opens while the Start button is hovered or has been tapped (a tap
+   focuses the link), and stays open while the pointer is in it. */
+.rd-startmenu {
+  position: absolute;
+  left: 0;
+  bottom: 28px;
+  display: none;
+  min-width: 200px;
+  padding: 3px;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #ffffff;
+}
+
+.rd-startwrap:hover .rd-startmenu,
+.rd-startwrap:focus-within .rd-startmenu {
+  display: flex;
+}
+
+.rd-startwrap:hover .rd-start,
+.rd-startwrap:focus-within .rd-start {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+.rd-sm-side {
+  flex: 0 0 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  background: linear-gradient(#000080, #1084d0);
+  color: #c0c0c0;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.rd-sm-side b {
+  color: #ffffff;
+}
+
+.rd-sm-items {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+.rd-sm-items a,
+.rd-sm-items a:hover {
+  padding: 7px 14px 7px 10px;
+  color: #000000;
+  text-decoration: none;
+}
+
+.rd-sm-items a:hover {
+  background: #000080;
+  color: #ffffff;
+}
+
+.rd-sm-sep {
+  height: 2px;
+  margin: 3px 2px;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #ffffff;
+}
+
+.rd-tasks {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 4px;
+  border-left: 1px solid #808080;
+  box-shadow: inset 1px 0 #ffffff;
+}
+
+.rd-task,
+.rd-task:hover {
+  flex: 0 1 150px;
+  color: #000000;
+  text-decoration: none;
+  min-width: 0;
+  overflow: hidden;
+  height: 24px;
+  padding: 0 8px;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  line-height: 24px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The button of what is showing is held down: the profile while no page is
+   open, Characters while that is. Each page part holds its own. */
+.profile-page-flex:not(:has(.rd-page-mark:target, #rd-w-chars:target, #rd-desk:target)) .rd-task[href="#rd-home"],
+.profile-page-flex:has(#rd-w-chars:target) .rd-task[href="#rd-w-chars"] {
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  font-weight: 700;
+}
+
+.rd-tray {
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 10px;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080;
+  line-height: 24px;
+}
+
+/* A 1px fixed target for the links that close things: pointing at something
+   already on screen means the page does not jump when it is clicked. */
+.rd-anchor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Shut Down... opens this; a click anywhere on it turns the screen back on. */
+.rd-off {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  background: #000000;
+}
+
+.rd-off:target {
+  display: flex;
+}
+
+.rd-off-text,
+.rd-off-text:hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #ff8c00;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+  font-size: clamp(22px, 4vw, 44px);
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Phones have JanitorAI's own bar along the bottom; the taskbar steps aside,
+   and the Start menu's links are in the profile window's buttons anyway. */
+@media screen and (max-width: 48em) {
+  .rd-taskbar {
+    display: none;
+  }
+}
+/* @jai:component taskbar:end */
+
+/* @jai:component characters:start */
+/* Every character card is a window on the desktop. Its title bar is grey
+   (inactive) and turns navy under the pointer, the way the focused window
+   does. */
+/* The list is a window of its own, "My Characters", with a title bar drawn
+   before JanitorAI's tabs. */
+.profile-page-container-flex-box {
+  padding: 3px !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #ffffff !important;
+}
+
+#profile-tabs::before {
+  content: "My Characters";
+  display: block;
+  height: 22px;
+  margin-bottom: 8px;
+  padding: 0 0 0 24px;
+  background: linear-gradient(#e8c048, #e8c048) 5px 5px / 14px 11px no-repeat, linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.pp-tabs-panels {
+  padding: 0 5px 5px !important;
+}
+
+/* JanitorAI's own tabs (Characters, Scripts) as property-sheet tabs that sit
+   on the toolbar below them; the chosen one stands taller and in bold. They
+   stay real tabs, so a visitor can still reach the scripts. */
+.pp-tabs-wrapper {
+  display: flex !important;
+  align-items: flex-end;
+  gap: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 0 -2px 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  position: relative;
+  z-index: 1;
+}
+
+.pp-tabs-button,
+.pp-tabs-button:hover {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 24px !important;
+  margin: 3px 0 0 !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset 1px 1px #ffffff, inset 2px 2px #dfdfdf, inset -1px 0 #0a0a0a, inset -2px 0 #808080 !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+
+.pp-tabs-button[aria-selected="true"] {
+  height: 27px !important;
+  margin-top: 0 !important;
+  font-weight: 700 !important;
+}
+
+.pp-tabs-indicator {
+  display: none !important;
+}
+
+/* JanitorAI leaves 16px under the tabs; the toolbar meets them instead. */
+.pp-tabs-panels {
+  margin-top: 0 !important;
+}
+
+.characters-list-container-flex {
+  gap: 16px !important;
+}
+
+/* The toolbar above the cards: count, search, filter and sort. */
+.character-list-pagination-flex {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #ffffff;
+  color: #000000;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+}
+
+.character-list-pagination-flex * {
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+}
+
+.profile-character-search-input-group,
+.pp-fl-search-input,
+.react-select__control {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+  color: #000000 !important;
+}
+
+.character-list-pagination-flex input,
+.react-select__single-value,
+.react-select__placeholder {
+  color: #000000 !important;
+}
+
+.pp-fl-tag-button,
+.character-list-pagination-flex button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  color: #000000 !important;
+}
+
+/* The total is a purple pill; here it is plain text on the toolbar. */
+.pp-pg-total {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pp-pg-total::before,
+.pp-pg-total::after {
+  display: none !important;
+}
+
+.pp-pg-total-count,
+.pp-pg-total-text {
+  color: #000000 !important;
+  font-size: 13px !important;
+  text-shadow: none !important;
+}
+
+.react-select__single-value {
+  font-size: 13px !important;
+}
+
+.pp-fl-filter-button svg {
+  color: #000000 !important;
+}
+
+.pp-cc-list-container {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+  gap: 16px !important;
+}
+
+/* The decorative layers, labelled and unlabelled. */
+.pp-cc-wrapper > div:not(.profile-character-card-stack) {
+  display: none !important;
+}
+
+.pp-cc-wrapper {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.profile-character-card-stack {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #ffffff;
+  color: #000000;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+}
+
+.profile-character-card-stack-link-component,
+.profile-character-card-stack-link-component:hover {
+  display: block;
+  color: #000000;
+  text-decoration: none;
+}
+
+.profile-character-card-stack-link-component-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 3px 0 5px !important;
+  background: linear-gradient(90deg, #808080, #b5b5b5);
+  transition: none;
+}
+
+.pp-cc-wrapper:hover .profile-character-card-stack-link-component-box {
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+
+.pp-cc-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 !important;
+  color: #dfdfdf !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 22px !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pp-cc-name * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pp-cc-wrapper:hover .pp-cc-name {
+  color: #ffffff !important;
+}
+
+.profile-character-card-stack-link-component-box::after {
+  content: "✕";
+  flex: 0 0 auto;
+  width: 16px;
+  height: 14px;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+}
+
+/* The picture in a sunken frame, drawn outside it so it keeps its size. */
+.profile-character-card-avatar-aspect-ratio {
+  margin: 8px 8px 6px;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  background: #ffffff;
+  box-shadow: -1px -1px #808080, 1px 1px #ffffff, -2px -2px #0a0a0a, 2px 2px #dfdfdf;
+}
+
+.pp-cc-avatar {
+  border-radius: 0 !important;
+  object-fit: cover;
+}
+
+/* It is your own list; the "by @you" line under every card says nothing. */
+.profile-character-card-creator-name-link,
+.pp-cc-star-line {
+  display: none !important;
+}
+
+/* The description in a white text box that scrolls, banners taken out. */
+/* The text box takes whatever height the window has spare, so a card with a
+   picture in its description makes its row taller and the box fills it on
+   every card in that row. */
+.profile-character-card-description-box {
+  flex: 1 1 auto;
+  height: auto !important;
+  max-height: none !important;
+  margin: 4px 8px 0;
+  padding: 0 !important;
+  background: #ffffff;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+
+.pp-cc-description {
+  height: auto !important;
+  min-height: 7.6em;
+  max-height: 420px !important;
+  overflow: auto !important;
+  padding: 5px 7px !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Pictures in a description (a banner under the quote) are kept, scaled to
+   the box. JanitorAI sizes their wrapper in pixels, so it is freed too. A
+   very long description scrolls inside the box instead. */
+.pp-cc-description span:has(> img) {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.pp-cc-description img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 4px auto;
+  object-fit: contain;
+}
+
+.pp-cc-description p {
+  margin: 0 0 4px;
+  color: #000000 !important;
+}
+
+.pp-cc-description a,
+.pp-cc-description a:hover {
+  color: #0000ee !important;
+}
+
+.pp-cc-tags {
+  padding: 8px 8px 6px !important;
+}
+
+.pp-cc-tags ul {
+  gap: 4px !important;
+}
+
+.pp-cc-tags-wrap {
+  margin: 0 !important;
+}
+
+.pp-cc-tags-item,
+.pp-cc-tags-wrap span {
+  padding: 2px 6px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -1px -1px #808080 !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+}
+
+/* The status bar: tokens on the left; the chat count, lifted out of the
+   notched ribbon at the top, in the pane on the right. */
+.profile-character-card-stack {
+  padding-bottom: 30px !important;
+}
+
+.profile-character-card-box {
+  position: absolute !important;
+  top: auto !important;
+  right: 5px !important;
+  bottom: 5px !important;
+  left: 5px !important;
+  display: flex !important;
+  width: auto !important;
+  height: 21px !important;
+  padding: 0 !important;
+}
+
+.pp-cc-tokens-count {
+  flex: 1 1 auto;
+  height: 21px;
+  margin: 0 !important;
+  padding: 0 6px;
+  line-height: 21px !important;
+  box-shadow: inset -1px -1px #dfdfdf, inset 1px 1px #808080;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 11px !important;
+}
+
+.profile-character-card-stats-box {
+  position: absolute !important;
+  top: auto !important;
+  right: 5px !important;
+  bottom: 5px !important;
+  left: auto !important;
+  z-index: 2 !important;
+  width: max-content !important;
+  height: 21px !important;
+  background: #c0c0c0;
+  box-shadow: -2px 0 #c0c0c0;
+}
+
+.profile-character-card-stats-box > span,
+.pp-cc-ribbon {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.pp-cc-ribbon,
+.pp-cc-ribbon-wrap {
+  clip-path: none !important;
+  background: transparent !important;
+}
+
+.pp-cc-ribbon-wrap {
+  width: auto !important;
+  height: 100% !important;
+  padding: 0 7px !important;
+  box-shadow: inset -1px -1px #dfdfdf, inset 1px 1px #808080;
+}
+
+.pp-cc-chats {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  height: 100%;
+  color: #000000 !important;
+}
+
+.pp-cc-chats svg {
+  color: #000000 !important;
+  fill: currentColor;
+}
+
+.pp-cc-public-chats {
+  display: flex !important;
+  align-items: center;
+  gap: 3px !important;
+  margin-left: 4px;
+  color: #000000 !important;
+}
+
+.pp-cc-chats-count,
+.pp-cc-public-chats-count {
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 11px !important;
+  line-height: 21px !important;
+}
+
+/* Page buttons are push buttons; the current page is held down. */
+.pp-pg-page-button,
+.pp-pg-prev-button,
+.pp-pg-next-button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+}
+
+@media screen and (max-width: 480px) {
+  .pp-cc-list-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .pp-cc-description {
+    min-height: 6em;
+    max-height: 300px !important;
+  }
+}
+/* @jai:component characters:end */
+
+/* @jai:component site-chrome:start */
+/* JanitorAI's header as a browser of the time: a navy title bar over a grey
+   toolbar of flat buttons that rise under the pointer. Its menus and the
+   notifications are grey windows with white lists, black text and blue
+   links, readable at a glance. */
+.pp-top-bar-outer::before {
+  content: "JanitorAI - Profile";
+  display: block;
+  height: 20px;
+  padding: 0 0 0 8px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.pp-top-bar-outer::after {
+  content: "✕";
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 16px;
+  height: 14px;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  color: #000000;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pp-top-bar {
+  border-bottom: 1px solid #0a0a0a !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset 0 1px #ffffff, inset 0 -1px #808080 !important;
+  backdrop-filter: none !important;
+}
+
+/* The grip at the left end of the toolbar. */
+.pp-top-bar-left::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 3px;
+  height: 26px;
+  margin-right: 8px;
+  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080;
+}
+
+.glow-logo :is(h2, p) {
+  color: #000080 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  text-shadow: none !important;
+}
+
+.pp-top-bar-tabs,
+.pp-top-bar-tabs > * {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pp-top-bar-tabs {
+  gap: 2px !important;
+}
+
+.pp-top-bar-tabs > a,
+.pp-top-bar-tabs > a:hover {
+  padding: 4px 10px !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 13px !important;
+  text-decoration: none;
+}
+
+.pp-top-bar-tabs > a:hover {
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #ffffff !important;
+}
+
+/* The current tab: newer JanitorAI slides a "pill" under it, older marked
+   the link itself. Either way it is drawn held down. */
+.pp-top-bar-tabs > span[class*="_pill_"],
+.pp-top-bar-tabs > a[aria-current="page"],
+.pp-top-bar-tabs > a[class*="ctive"] {
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080 !important;
+}
+
+.pp-top-bar-search-input {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+}
+
+#search-input,
+#search-input::placeholder {
+  color: #404040 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+}
+
+.pp-top-bar-search-input svg {
+  color: #000080 !important;
+}
+
+.pp-top-bar-right,
+.profile-top-bar-logo-box {
+  background: transparent !important;
+}
+
+.pp-top-bar-create-char,
+.pp-top-bar-create-char:hover {
+  height: 28px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  color: #000000 !important;
+}
+
+.pp-top-bar-create-char:active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080 !important;
+}
+
+.pp-top-bar-create-char::before,
+.pp-top-bar-create-char::after {
+  display: none !important;
+}
+
+.pp-top-bar-create-char span {
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* The bell and the avatar: square toolbar buttons. */
+.pp-top-bar-notifications-button,
+.pp-top-bar-app-menu {
+  width: 32px !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+}
+
+.pp-top-bar-notifications-button:active,
+.pp-top-bar-app-menu:active,
+.pp-top-bar-app-menu[aria-expanded="true"] {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080 !important;
+}
+
+.pp-top-bar-app-menu img,
+.pp-top-bar-app-menu .chakra-avatar {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 0 !important;
+}
+
+.pp-top-bar-app-menu span,
+.pp-top-bar-app-menu div {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  height: auto !important;
+}
+
+.pp-top-bar svg {
+  color: #000000 !important;
+}
+
+/* Notifications: a window with a title bar, a link line and a white list. */
+.pp-top-bar-notifications-popover {
+  padding: 3px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #ffffff, 4px 4px 0 #00000066 !important;
+  backdrop-filter: none !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+}
+
+.pp-top-bar-notifications-popover-header {
+  align-items: center !important;
+  min-height: 0 !important;
+  height: 22px;
+  padding: 0 3px 0 6px !important;
+  border: 0 !important;
+  background: linear-gradient(90deg, #000080, #1084d0) !important;
+}
+
+.pp-top-bar-notifications-popover-title {
+  color: #ffffff !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.pp-top-bar-notifications-popover-actions {
+  gap: 2px !important;
+}
+
+.pp-top-bar-notifications-popover-actions button,
+.pp-top-bar-notifications-item-archive {
+  width: 18px !important;
+  min-width: 0 !important;
+  height: 16px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf !important;
+  backdrop-filter: none !important;
+}
+
+.pp-top-bar-notifications-popover-actions svg,
+.pp-top-bar-notifications-item-archive svg {
+  width: 11px !important;
+  height: 11px !important;
+  color: #000000 !important;
+}
+
+.pp-top-bar-notifications-view-all,
+.pp-top-bar-notifications-view-all:hover {
+  display: block;
+  padding: 5px 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #0000ee !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  font-size: 12px !important;
+  text-decoration: underline !important;
+}
+
+.pp-top-bar-notifications-list {
+  margin: 0 !important;
+  background: #ffffff !important;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a !important;
+}
+
+.pp-top-bar-notifications-item {
+  gap: 8px;
+  padding: 8px !important;
+  border: 0 !important;
+  border-bottom: 1px dotted #a0a0a0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pp-top-bar-notifications-item * {
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+  text-shadow: none !important;
+}
+
+.pp-top-bar-notifications-item-subject {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+[class*="highlightCharacter"] {
+  color: #000080 !important;
+}
+
+.pp-top-bar-notifications-item-body,
+.pp-top-bar-notifications-item-body * {
+  color: #404040 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+.pp-top-bar-notifications-item-timestamp {
+  color: #808080 !important;
+  font-size: 11px !important;
+}
+
+/* The hovered notification is selected, as in a list of the time. */
+.pp-top-bar-notifications-item:hover {
+  background: #000080 !important;
+}
+
+.pp-top-bar-notifications-item:hover * {
+  color: #ffffff !important;
+}
+
+.pp-top-bar-notifications-item-avatar,
+.pp-top-bar-notifications-item-avatar img {
+  border-radius: 0 !important;
+}
+
+/* Avatars come in any shape (a tall collage is a strip); cropped square. */
+.pp-top-bar-notifications-item-avatar {
+  flex: 0 0 auto;
+  width: 44px !important;
+  height: 44px !important;
+  box-shadow: -1px -1px #808080, 1px 1px #dfdfdf !important;
+}
+
+.pp-top-bar-notifications-item-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+[class*="unreadIndicator_"] {
+  border-radius: 0 !important;
+  background: #ff0000 !important;
+  box-shadow: none !important;
+}
+
+/* The account menu: a grey drop-down, the hovered item in navy. */
+.pp-top-bar-app-menu-list {
+  padding: 3px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #ffffff, 4px 4px 0 #00000066 !important;
+}
+
+.pp-top-bar-app-menu-list-item,
+.pp-top-bar-app-menu-list-item * {
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #000000 !important;
+  font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
+}
+
+.pp-top-bar-app-menu-list-item:hover,
+.pp-top-bar-app-menu-list-item:focus {
+  background: #000080 !important;
+}
+
+.pp-top-bar-app-menu-list-item:hover *,
+.pp-top-bar-app-menu-list-item:hover {
+  color: #ffffff !important;
+}
+
+.pp-mnb-wrapper {
+  border-radius: 0 !important;
+  background: #c0c0c0 !important;
+  box-shadow: inset 0 1px #dfdfdf, inset 0 2px #ffffff !important;
+}
+
+.pp-mnb-container svg {
+  color: #000000 !important;
+}
+
+/* The title bar is for wide screens; phones keep their space. */
+@media screen and (max-width: 48em) {
+  .pp-top-bar-outer::before,
+  .pp-top-bar-outer::after,
+  .pp-top-bar-left::before {
+    display: none;
+  }
+}
+/* @jai:component site-chrome:end */
+</style>
