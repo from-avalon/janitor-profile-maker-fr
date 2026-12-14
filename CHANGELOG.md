@@ -9,18 +9,20 @@ Add an entry in the same pull request as the change. A heading is the date and
 a short title, `## 2026-09-09 — Title`, followed by one to three short
 paragraphs.
 
-## 2026-12-14 — Bio Studio: type straight into HTML you pasted
+## 2026-12-14 — New template: Retro Desktop
 
-A description you wrote by hand, or brought from somewhere else, no longer
-has to be edited as code. Paste it in (Import → Paste existing HTML), then
-double-click any of its text in the preview to type into it: headings,
-paragraphs, table cells, a collapsible's title, even one letter of a
-cut-out collage. Your own styles stay exactly as they were; only the words
-change. Enter finishes, Shift+Enter starts a new line, and Undo works as it
-does everywhere else.
+Your profile as a late-90s computer. It boots up first, with a BIOS screen
+counting its memory and then a splash screen. After that comes a teal
+desktop whose icons open windows: your profile, your characters, a diary,
+notes and a Recycle Bin. Every character card is a window of its own, a
+taskbar with a Start menu runs along the bottom, and Shut Down really shuts
+it down.
 
-Text that holds a `[[variable]]`, or something Janitor would remove, stays
-locked so an edit can't quietly change it; edit those in the HTML field.
+Your avatar, name, followers, Follow button and character list are
+JanitorAI's own, restyled, so new bots appear by themselves. Not everyone
+likes a loading screen: the start-up screen is its own part, so remove it
+under **Choose parts** to go straight to the desktop. Visitors can also
+click to skip it, and anyone with reduced motion turned on never sees it.
 
 ## 2026-12-09 — New: Bio Studio, for your bots' descriptions
 
