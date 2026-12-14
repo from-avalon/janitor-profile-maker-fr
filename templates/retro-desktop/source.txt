@@ -2056,11 +2056,16 @@ a.rd-ctl:hover {
   pointer-events: none;
 }
 
+/* The bar's blur is made invisible, not removed. On phones JanitorAI pins the
+   notifications popup with position: fixed and "top: 100% + 8px", which
+   only lands under the header because the bar's backdrop-filter makes the
+   bar what fixed things are placed in. With "none" the popup opened a whole
+   screen down, out of sight. blur(0px) keeps that and draws nothing. */
 .pp-top-bar {
   border-bottom: 1px solid #0a0a0a !important;
   background: #c0c0c0 !important;
   box-shadow: inset 0 1px #ffffff, inset 0 -1px #808080 !important;
-  backdrop-filter: none !important;
+  backdrop-filter: blur(0px) !important;
 }
 
 /* The grip at the left end of the toolbar. */
@@ -2309,11 +2314,11 @@ a.rd-ctl:hover {
 }
 
 /* The hovered notification is selected, as in a list of the time. */
-.pp-top-bar-notifications-item:hover {
+.pp-top-bar-notifications-item:is(:hover, :focus-within) {
   background: #000080 !important;
 }
 
-.pp-top-bar-notifications-item:hover * {
+.pp-top-bar-notifications-item:is(:hover, :focus-within) * {
   color: #ffffff !important;
 }
 
@@ -2359,13 +2364,15 @@ a.rd-ctl:hover {
   font-family: Tahoma, "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif !important;
 }
 
-.pp-top-bar-app-menu-list-item:hover,
-.pp-top-bar-app-menu-list-item:focus {
+/* Selected by the pointer, a tap or the keyboard: a tap on a phone leaves
+   the item focused rather than hovered, and the text has to turn white with
+   the background in every one of those states, or it is black on navy. */
+.pp-top-bar-app-menu-list-item:is(:hover, :focus, :focus-visible, [data-focus], [data-active]) {
   background: #000080 !important;
 }
 
-.pp-top-bar-app-menu-list-item:hover *,
-.pp-top-bar-app-menu-list-item:hover {
+.pp-top-bar-app-menu-list-item:is(:hover, :focus, :focus-visible, [data-focus], [data-active]),
+.pp-top-bar-app-menu-list-item:is(:hover, :focus, :focus-visible, [data-focus], [data-active]) * {
   color: #ffffff !important;
 }
 
