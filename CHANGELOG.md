@@ -9,6 +9,19 @@ Add an entry in the same pull request as the change. A heading is the date and
 a short title, `## 2026-09-09 — Title`, followed by one to three short
 paragraphs.
 
+## 2026-12-14 — Bio Studio: type straight into HTML you pasted
+
+A description you wrote by hand, or brought from somewhere else, no longer
+has to be edited as code. Paste it in (Import → Paste existing HTML), then
+double-click any of its text in the preview to type into it: headings,
+paragraphs, table cells, a collapsible's title, even one letter of a
+cut-out collage. Your own styles stay exactly as they were; only the words
+change. Enter finishes, Shift+Enter starts a new line, and Undo works as it
+does everywhere else.
+
+Text that holds a `[[variable]]`, or something Janitor would remove, stays
+locked so an edit can't quietly change it; edit those in the HTML field.
+
 ## 2026-12-09 — New: Bio Studio, for your bots' descriptions
 
 A sister app for the page your bot is listed with. Build a description from

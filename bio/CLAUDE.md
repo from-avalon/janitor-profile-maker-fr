@@ -22,6 +22,16 @@ what it does; this file is how it is built.
 - The document is data: `{ name, theme, page, meta, blocks: [{id, type, props}] }`.
   HTML is always generated from it (`JBM_BLOCKS.render`), never edited in
   place. Custom HTML is the only block that holds raw markup.
+- Custom HTML can still be typed into on the canvas. In the preview,
+  `markEditables` numbers every element with text of its own and only inline
+  content inside (`editables` in blocks.js) and marks it `data-ed="code#N"`
+  plus `data-raw`. The edit replaces that one element's contents in the code
+  (`JBM_BLOCKS.editCode`), so the creator's styles around it stay. An
+  element is skipped when the preview would show it differently from the
+  code (something `janitor()` strips, or a `[[variable]]`): the edit would
+  write that back. `editables` must stay a pure function of the code, since
+  the preview and the edit each run it and "N" has to agree.
+  `tests/bio-custom-html.mjs` types into a pasted bio with a real keyboard.
 - A block type in `js/blocks.js` is `fields` (the inspector form), `defaults`
   and `render(props, ctx)`, which returns **one** root element as a string.
   The preview tags that root with `data-bid`; text a creator may type into on

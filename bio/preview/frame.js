@@ -98,7 +98,11 @@
   // --- gestures -------------------------------------------------------------
 
   slot.addEventListener('click', function (e) {
-    if (editing && editing.contains(e.target)) return;
+    if (editing && editing.contains(e.target)) {
+      // Clicking to place the caret in a collapsible's title must not fold it.
+      if (e.target.closest('summary')) e.preventDefault();
+      return;
+    }
     var a = e.target.closest('a');
     if (a) e.preventDefault();          // a click is a selection, not a visit
     var b = e.target.closest('[data-bid]');
@@ -155,8 +159,31 @@
   });
   slot.addEventListener('keydown', function (e) {
     if (!editing) return;
+    var raw = !!editing.getAttribute('data-raw');
     if (e.key === 'Escape') { e.preventDefault(); finish(true); }
     else if (e.key === 'Enter' && !editing.getAttribute('data-rich')) { e.preventDefault(); finish(true); }
+    // Text in Custom HTML is one element of the creator's code: Enter is done,
+    // Shift+Enter is a line break (<br>), never a new paragraph of the
+    // browser's own making.
+    else if (e.key === 'Enter' && raw) {
+      e.preventDefault();
+      if (e.shiftKey) document.execCommand('insertLineBreak');
+      else finish(true);
+    }
+    // A space in a collapsible's title would fold it.
+    else if (e.key === ' ' && editing.closest('summary')) {
+      e.preventDefault();
+      document.execCommand('insertText', false, ' ');
+    }
+  });
+
+  // Pasted into Custom HTML text, a web page's formatting would land inside
+  // the creator's own styled element; only the words come in.
+  slot.addEventListener('paste', function (e) {
+    if (!editing || !editing.getAttribute('data-raw')) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text.replace(/\r?\n/g, ' '));
   });
 
   // Keys typed on the canvas belong to the editor (undo, delete, arrows).
