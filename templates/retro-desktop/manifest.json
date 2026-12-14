@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "retro-desktop",
+  "version": "0.4.0",
+  "status": "draft",
+  "name": "Retro Desktop",
+  "author": "Sweepercom",
+  "license": "All rights reserved",
+  "credit": "Retro Desktop template by Sweepercom",
+  "description": "A working late-90s desktop that boots up first: a BIOS screen counting its memory, a splash screen, then a teal desktop whose icons open windows (your profile, your characters, a diary, notes, a Recycle Bin). Every window closes to the bare desktop, every character card is a window, and a taskbar with a Start menu runs along the bottom. No Profile data needed; new bots appear by themselves.",
+  "tags": [
+    "retro",
+    "light",
+    "y2k",
+    "desktop",
+    "pixel",
+    "nostalgia"
+  ],
+  "entry": "source.txt",
+  "components": [
+    {
+      "key": "boot",
+      "name": "Start-up screen",
+      "needs": [
+        "window"
+      ],
+      "blurb": "Plays when the page loads: a BIOS screen counting its memory, then a splash screen with a moving band, then the desktop. About five seconds; a click skips it, and it is skipped for reduced motion. Switching the computer back on after Shut Down plays it again.",
+      "affects": [
+        "Loading screen",
+        "Motion"
+      ]
+    },
+    {
+      "key": "backdrop",
+      "name": "Teal desktop",
+      "blurb": "The flat teal page background.",
+      "affects": [
+        "Page background"
+      ]
+    },
+    {
+      "key": "desktop",
+      "name": "Desktop icons",
+      "needs": [
+        "window"
+      ],
+      "blurb": "A column of icons beside the profile window (a row on phones): My Profile, My Characters, diary.htm, notes.txt and the Recycle Bin. Each opens its window; My Characters opens the character list on its own, page-wide.",
+      "affects": [
+        "Page layout",
+        "Content panels",
+        "Character gallery"
+      ]
+    },
+    {
+      "key": "window",
+      "name": "Profile window",
+      "blurb": "Your profile as a grey window: title bar, a menu bar that opens your pages, the avatar in a sunken frame, name, counts, badges, and Follow and Options as push buttons. Sets the profile window beside the character list on wide screens.",
+      "affects": [
+        "Page layout",
+        "Profile identity",
+        "Follow & options",
+        "Content panels"
+      ]
+    },
+    {
+      "key": "about",
+      "name": "About box",
+      "needs": [
+        "window"
+      ],
+      "blurb": "A framed group box with a few lines about you.",
+      "affects": [
+        "About & status"
+      ]
+    },
+    {
+      "key": "system",
+      "name": "System info",
+      "needs": [
+        "window"
+      ],
+      "blurb": "Read-only fields for your status and genres, and a block progress bar for the next bot.",
+      "affects": [
+        "About & status",
+        "Motion"
+      ]
+    },
+    {
+      "key": "links",
+      "name": "Link buttons",
+      "needs": [
+        "window"
+      ],
+      "blurb": "A row of push buttons for your links.",
+      "affects": [
+        "Links & social"
+      ]
+    },
+    {
+      "key": "diary",
+      "name": "Diary page",
+      "needs": [
+        "window"
+      ],
+      "blurb": "An early-2000s online diary opened from the menu bar or taskbar: dated entries with mood and music, and a hit counter.",
+      "affects": [
+        "Content panels",
+        "About & status"
+      ]
+    },
+    {
+      "key": "notes",
+      "name": "Notes window",
+      "needs": [
+        "window"
+      ],
+      "blurb": "A Notepad window for rules, requests and a FAQ, typed as plain text with <br> for new lines. Copy it to make a window of your own.",
+      "affects": [
+        "Content panels"
+      ]
+    },
+    {
+      "key": "bin",
+      "name": "Recycle Bin window",
+      "needs": [
+        "window"
+      ],
+      "blurb": "Explorer's details view of retired bots and ideas for later, each with a note.",
+      "affects": [
+        "Content panels"
+      ]
+    },
+    {
+      "key": "taskbar",
+      "name": "Taskbar & Start menu",
+      "blurb": "A taskbar along the bottom of the screen: a Start menu of links, a button per page that opens it, and a Shut Down screen. Hidden on phones, where JanitorAI has its own bottom bar and the menu bar opens the pages.",
+      "affects": [
+        "Links & social",
+        "Overlays"
+      ]
+    },
+    {
+      "key": "characters",
+      "name": "Character windows",
+      "blurb": "The character list as a \"My Characters\" window with JanitorAI's Characters / Scripts tabs, every card a window whose title bar lights up under the pointer, the description in a white text box and the counts in a status bar.",
+      "affects": [
+        "Character gallery",
+        "Character cards",
+        "Character filters",
+        "Pagination"
+      ]
+    },
+    {
+      "key": "site-chrome",
+      "name": "Header and menus",
+      "blurb": "JanitorAI's header under a navy title bar, with flat toolbar buttons; the notifications and account menus as grey windows with white, readable lists.",
+      "affects": [
+        "Header & search",
+        "Mobile navigation",
+        "User menu",
+        "Notifications"
+      ]
+    },
+    {
+      "key": "credit",
+      "name": "Status bar credit",
+      "recommended": true,
+      "needs": [
+        "window"
+      ],
+      "blurb": "The profile window's status bar, with a small credit.",
+      "affects": [
+        "Credits"
+      ]
+    }
+  ],
+  "compatibility": {
+    "platform": "JanitorAI public profile About Me",
+    "testedReferenceDate": "2026-12-09",
+    "requiresJavaScript": false,
+    "usesBlockedFeatures": false,
+    "notes": [
+      "The avatar, username, follower count, badges, Follow button and the character list are JanitorAI's own elements, restyled: nothing is hardcoded.",
+      "Every bevel is drawn with inset box-shadows; no images, no custom properties.",
+      "Every element is written on one line: JanitorAI reads the About Me as Markdown first.",
+      "Pages are :target: one page is open at a time, and opening the Shut Down screen or a link to the character list closes it.",
+      "The Start menu opens on hover, or on a tap on touch screens; the Shut Down screen is a :target overlay that a click closes.",
+      "The progress bar's fill animation is off for visitors who prefer reduced motion.",
+      "The start-up screen is a fixed layer that hides itself once any window is opened (:target), and folds to no height when it ends, so it never takes a click afterwards.",
+      "A window's close and minimise buttons link to #rd-desk: every window folds away and only the icons are left."
+    ]
+  }
+}
