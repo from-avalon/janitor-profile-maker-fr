@@ -182,6 +182,21 @@
     if (ui.tab === 'layers') drawPanel();
   }
 
+  /* What contenteditable leaves in typed Custom HTML text that the creator
+   * didn't write: the editing marks, a trailing <br> it adds to keep an empty
+   * line open, and Janitor-stripped things a paste could carry in. */
+  function cleanTyped(html) {
+    var tpl = document.createElement('template');
+    tpl.innerHTML = String(html || '');
+    tpl.content.querySelectorAll('[contenteditable],[data-ed],[data-bid]').forEach(function (n) {
+      n.removeAttribute('contenteditable'); n.removeAttribute('data-ed'); n.removeAttribute('data-bid');
+      n.removeAttribute('data-rich'); n.removeAttribute('data-raw');
+    });
+    var last = tpl.content.lastChild;
+    if (last && last.nodeType === 1 && last.tagName === 'BR') tpl.content.removeChild(last);
+    return SAN.janitor(tpl.innerHTML).html;
+  }
+
   function setPath(obj, path, value) {
     var parts = path.split('.');
     var o = obj;
@@ -287,6 +302,19 @@
       } else if (name === 'edit') {
         var b = blockById(data.id);
         if (!b) return;
+        // Text typed into Custom HTML: "code#N" is the Nth place to type in the
+        // block's code (blocks.js, editables). Only that element's contents are
+        // replaced, so the creator's own styles stay; it is not cut down to
+        // what a rich-text field allows.
+        var raw = /^code#(\d+)$/.exec(data.path || '');
+        if (raw) {
+          var code = B.editCode(b.props.code || '', +raw[1], cleanTyped(data.value));
+          if (code == null) return;
+          b.props.code = code;
+          sel = [data.id];
+          commit(null, { redraw: true });
+          return;
+        }
         var value = data.rich ? SAN.rich(data.value) : data.value;
         setPath(b.props, data.path, value);
         sel = [data.id];

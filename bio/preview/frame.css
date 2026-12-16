@@ -5,6 +5,9 @@
 #jbm-slot [data-bid]:hover { outline: 1px dashed rgba(255, 59, 78, 0.65) !important; outline-offset: 3px !important; }
 #jbm-slot [data-bid].jbm-sel { outline: 2px solid #ff3b4e !important; outline-offset: 3px !important; }
 #jbm-slot [data-ed]:hover { cursor: text; }
+/* Pasted HTML is often one big block, so its outline says nothing about where
+   the text is: each place to type shows itself under the pointer. */
+#jbm-slot [data-raw]:hover { outline: 1px dotted rgba(251, 191, 36, 0.8) !important; outline-offset: 1px !important; }
 #jbm-slot .jbm-editing {
   outline: 2px solid #fbbf24 !important; outline-offset: 2px !important;
   cursor: text !important; caret-color: #fbbf24;

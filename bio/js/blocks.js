@@ -698,11 +698,89 @@
 
   reg({
     type: 'html', name: 'Custom HTML', group: 'Advanced', icon: '</>',
-    blurb: 'Paste your own HTML. The preview shows what Janitor keeps.',
+    blurb: 'Paste your own HTML. The preview shows what Janitor keeps, and you can double-click its text to type into it.',
     fields: [{ key: 'code', type: 'code', label: 'HTML' }],
     defaults: { code: '<p style="text-align:center">Your own <strong>HTML</strong> goes here.</p>' },
-    render: function (p, c) { return '<div' + S(c.m()) + '>' + (p.code || '') + '</div>'; }
+    render: function (p, c) {
+      var code = p.code || '';
+      if (c.preview) code = markEditables(code);
+      return '<div' + S(c.m()) + '>' + code + '</div>';
+    }
   });
+
+  /* TYPING INTO CUSTOM HTML. The code stays exactly as the creator wrote it;
+   * only the text can be typed into on the canvas. Each element that holds
+   * text of its own (a paragraph, a heading, a table cell, one letter of a
+   * collage) is a place to type, numbered in document order: its path is
+   * "code#N". An edit replaces that one element's contents in the code and
+   * nothing else, so every style and attribute around it is untouched.
+   *
+   * An element is only offered when what the preview shows of it is what the
+   * code says: nothing Janitor would strip inside it (the edit would write
+   * the stripped version back) and no [[variable]] (the edit would write the
+   * value in its place). And only when everything inside it is inline text,
+   * so a box of paragraphs is not typed into as one; its paragraphs are. */
+  var INLINE = /^(SPAN|STRONG|B|EM|I|U|S|STRIKE|DEL|INS|A|BR|SMALL|SUB|SUP|MARK|CODE|KBD|ABBR|Q|TIME|FONT|RUBY|RT|RP|WBR)$/;
+  var NOT_TEXT = /^(SCRIPT|STYLE|SVG|TEMPLATE|VIDEO|AUDIO|IFRAME|IMG|OBJECT|EMBED|TEXTAREA|SELECT|INPUT|BUTTON)$/;
+
+  function ownText(el) {
+    for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) return true;
+    return false;
+  }
+  function allInline(el) {
+    var all = el.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) if (!INLINE.test(all[i].tagName)) return false;
+    return true;
+  }
+  function sameAfterJanitor(el) {
+    var san = window.JBM_SANITIZE;
+    if (!san) return true;
+    var tpl = document.createElement('template');
+    tpl.innerHTML = el.innerHTML;
+    var round = tpl.innerHTML;
+    return san.janitor(el.innerHTML).html === round;
+  }
+
+  /* The places to type in a piece of code, in order. The preview and the edit
+   * both call this on the same code, so "code#N" means the same element. */
+  function editables(root) {
+    var out = [];
+    (function walk(el) {
+      Array.prototype.forEach.call(el.children, function (n) {
+        if (NOT_TEXT.test(n.tagName)) return;
+        if (ownText(n) && allInline(n) && !/\[\[/.test(n.innerHTML) && sameAfterJanitor(n)) { out.push(n); return; }
+        walk(n);
+      });
+    })(root);
+    return out;
+  }
+
+  function parseCode(code) {
+    var tpl = document.createElement('template');
+    tpl.innerHTML = code || '';
+    return tpl;
+  }
+
+  function markEditables(code) {
+    var tpl = parseCode(code);
+    editables(tpl.content).forEach(function (n, i) {
+      n.setAttribute('data-ed', 'code#' + i);
+      n.setAttribute('data-rich', '1');
+      n.setAttribute('data-raw', '1');
+    });
+    return tpl.innerHTML;
+  }
+
+  /* An edit made on the canvas, written back: the Nth place's contents are
+   * replaced and the rest of the code is returned as it was parsed. Returns
+   * null when there is no such place (the code changed under the edit). */
+  function editCode(code, index, inner) {
+    var tpl = parseCode(code);
+    var n = editables(tpl.content)[index];
+    if (!n) return null;
+    n.innerHTML = inner;
+    return tpl.innerHTML;
+  }
 
   // --- the whole bio ---------------------------------------------------------
 
@@ -762,7 +840,7 @@
       var p = Object.assign({}, def.defaults, b.props || {});
       var last = i === list.length - 1;
       var ctx = {
-        t: t, id: b.id,
+        t: t, id: b.id, preview: !!opts.preview,
         gap: function () { return last ? 0 : gap; },
         m: function () { return 'margin:0 0 ' + (last ? 0 : gap) + 'px;'; },
         ed: function (path, rich) { return opts.preview ? ' data-ed="' + attr(path) + '"' + (rich ? ' data-rich="1"' : '') : ''; }
@@ -783,7 +861,7 @@
   }
 
   window.JBM_BLOCKS = {
-    types: TYPES, order: ORDER, create: create, render: render,
+    types: TYPES, order: ORDER, create: create, render: render, editCode: editCode,
     resolveTheme: resolveTheme, usedVars: usedVars, VAR_RE: VAR_RE,
     groups: ['Text', 'Media', 'Layout', 'Character', 'Links', 'Advanced']
   };
