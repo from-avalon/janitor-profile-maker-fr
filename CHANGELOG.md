@@ -9,6 +9,32 @@ Add an entry in the same pull request as the change. A heading is the date and
 a short title, `## 2026-09-09 — Title`, followed by one to three short
 paragraphs.
 
+## 2026-12-28 — New design: Inter-Knot
+
+A whole interface in the manner of Zenless Zone Zero, in **Profile data** →
+**Profile design**: a lobby with your characters as wallpapers, a file for each
+of them, a community feed, an inbox, events, and Signal Search, where a pull
+lights a wall of televisions and brings a character out on stage.
+
+An imported profile is enough to fill it. The lobby, icons and pull animation
+are the same for everyone; your own cut-out art, posts, messages and factions
+are optional.
+
+## 2026-12-28 — Importing another profile no longer mixes the two
+
+Importing a different creator's profile used to add their characters to the
+ones already in Profile data, so a design came out with both. Now the import
+replaces them. What was there is put away in your browser and comes back when
+you import that creator's page again.
+
+If your Profile data is already mixed, press **Start over** in Profile data and
+import your page once more.
+
+The Operator terminal and Inter-Knot, which replace the whole page, now take
+out the About Me your profile was imported with, so the two no longer lie on top
+of each other. Undo brings it back, and if you have changed that About Me in the
+studio you are asked first.
+
 ## 2026-12-14 — New template: Retro Desktop
 
 Your profile as a late-90s computer. It boots up first, with a BIOS screen
