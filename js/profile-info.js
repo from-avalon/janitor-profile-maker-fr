@@ -97,6 +97,71 @@
     } catch (e) { /* quota or private mode — not worth interrupting the user */ }
   }
 
+  // ------------------------------------------------- one creator at a time
+
+  // Profile data as it was for each creator worked on before this one, by
+  // username, so moving to another creator's page never costs anybody theirs.
+  var KEPT_KEY = 'jai-css-studio:profile-info:kept';
+  var KEPT_MAX = 6;
+
+  function nameKey(info) {
+    return String((info && info.identity && info.identity.username) || '').trim().replace(/^@/, '').toLowerCase();
+  }
+
+  /*
+   * Whether `found` is a different creator from the one `info` describes.
+   * The name decides, unless most of the characters are the same ones: that
+   * is one creator who has changed their username.
+   */
+  function isSomeoneElse(info, found) {
+    var mine = nameKey(info), theirs = nameKey(found);
+    if (!mine || !theirs || mine === theirs) return false;
+    var links = {};
+    info.characters.forEach(function (c) { if (c.link) links[c.link] = true; });
+    var shared = (found.characters || []).filter(function (c) { return c && c.link && links[c.link]; }).length;
+    return !shared || shared * 2 < info.characters.length;
+  }
+
+  function readKept() {
+    try {
+      var kept = JSON.parse(global.localStorage.getItem(KEPT_KEY) || '[]');
+      return Array.isArray(kept) ? kept : [];
+    } catch (e) { return []; }
+  }
+
+  /* Newest first. Returns whether it was really stored. */
+  function keep(info) {
+    var name = nameKey(info);
+    if (!name) return false;
+    var kept = readKept().filter(function (k) { return k.name !== name; });
+    kept.unshift({ name: name, info: info });
+    try {
+      global.localStorage.setItem(KEPT_KEY, JSON.stringify(kept.slice(0, KEPT_MAX)));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function kept(username) {
+    var name = nameKey({ identity: { username: username } });
+    var hit = readKept().filter(function (k) { return name && k.name === name; })[0];
+    return hit ? normalise(hit.info) : null;
+  }
+
+  function forget(username) {
+    var name = nameKey({ identity: { username: username } });
+    try {
+      global.localStorage.setItem(KEPT_KEY, JSON.stringify(readKept().filter(function (k) { return k.name !== name; })));
+    } catch (e) { /* private mode: there was nothing to forget */ }
+  }
+
+  /* Puts `next` in the place of everything in `info`, which stays the same
+   * object because the panel holds on to it. */
+  function replace(info, next) {
+    var clean = normalise(next);
+    Object.keys(clean).forEach(function (k) { info[k] = clean[k]; });
+    return info;
+  }
+
   // ------------------------------------------------------------- extraction
 
   function text(node) { return node ? String(node.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
@@ -307,6 +372,11 @@
     save: save,
     fromDocument: fromDocument,
     merge: merge,
+    isSomeoneElse: isSomeoneElse,
+    keep: keep,
+    kept: kept,
+    forget: forget,
+    replace: replace,
     fromFile: fromFile,
     emitOptions: emitOptions
   };

@@ -1447,6 +1447,7 @@
     var html = to > from ? code.slice(from, to) : '';
     if (html.indexOf('class="sp-') !== -1) return 'steam';
     if (html.indexOf('class="fp-') !== -1) return 'frontier';
+    if (html.indexOf('class="ik-') !== -1) return 'inter-knot';
     if (html.indexOf('zz-navigation') !== -1) return 'proxy-terminal';
     return code.indexOf(m.styleStart) !== -1 ? 'contact-select' : 'none';
   }
@@ -1503,6 +1504,36 @@
     return { code: code, gone: gone };
   }
 
+  /* A document in pieces small enough to compare, whatever its line breaks:
+   * tags, rules and lines of text. Blob addresses change with every opening
+   * of a saved page, and the shortest pieces ("}", "</div>") say nothing. */
+  function pieces(code) {
+    return (String(code || '').match(/[^\n>}]+[>}]?/g) || []).map(function (piece) {
+      return piece.replace(/blob:[^\s"')<>]+/gi, 'blob:').replace(/\s+/g, ' ').trim();
+    }).filter(function (piece) { return piece.length > 11; });
+  }
+
+  /*
+   * What is left in `code` of the About Me the open profile was imported
+   * with: '' nothing to speak of, 'whole' that and nothing else, 'edited'
+   * that together with work done here since. A design that is a whole page
+   * cannot share it with another one, so applyDesign takes the old one out.
+   */
+  function oldAboutMe(code) {
+    var entry = activeSnapshot();
+    var source = entry && (entry.sourceCode || (entry.profile && entry.profile.aboutMe));
+    var starter = pieces(window.JaiPayload.STARTER);
+    function notStarter(piece) { return starter.indexOf(piece) === -1; }
+    var old = pieces(source).filter(notStarter);
+    if (!old.length) return '';
+    var known = {};
+    old.forEach(function (piece) { known[piece] = true; });
+    var rest = pieces(window.JaiHardcode.remove(code)).filter(notStarter);
+    var still = rest.filter(function (piece) { return known[piece] === true; });
+    if (still.length < old.length / 5) return '';
+    return still.length === rest.length ? 'whole' : 'edited';
+  }
+
   /* A template-backed design's parts, brought in line with Profile data: added
    * if missing, rewritten if they are still as Profile data last wrote them,
    * left alone if the creator has retyped them on the canvas since. */
@@ -1544,6 +1575,18 @@
     info.layout.style = style.id;
     saveInfo();
     var cleared = clearForDesign(state.code, style);
+    if (style.wholePage) {
+      var old = oldAboutMe(cleared.code);
+      // Work done here is only taken out with a yes, and only asked about when
+      // the design first goes on: after a no, changing designs stays quiet.
+      var wearing = window.JaiHardcodeStyles.get(generatedStyleOf(state.code) || 'none');
+      if (old === 'whole' || (old === 'edited' && !wearing.wholePage &&
+          confirm('“' + style.name + '” takes the place of the whole page, and the About Me this profile was imported with ' +
+            'is still here, with changes you made to it. Take it out? Cancel keeps it under the design. Ctrl+Z brings it back.'))) {
+        cleared.code = window.JaiPayload.STARTER;
+        cleared.gone.aboutMe = true;
+      }
+    }
     var next = style.template
       ? writeDesignParts(cleared.code, style, true)
       : window.JaiHardcode.apply(cleared.code, info.characters, emitOptionsFor(style.id));
@@ -1553,12 +1596,13 @@
     renderCards();
     syncTemplates();
     var went = [];
+    if (cleared.gone.aboutMe) went.push('the old About Me');
     if (cleared.gone.styles) went.push(plural(cleared.gone.styles, 'style'));
     if (cleared.gone.parts) went.push(plural(cleared.gone.parts, 'other part'));
     if (cleared.gone.layout) went.push('the page layout');
     toast(!changed ? '“' + style.name + '” is already your design.'
       : '“' + style.name + '” is your design now' +
-        (went.length ? ' — replaced ' + went.join(', ') + '. Ctrl+Z brings them back.' : '.'));
+        (went.length ? ' — replaced ' + went.join(', ') + '. Ctrl+Z undoes it.' : '.'));
   }
 
   function useLayout(style) { applyDesign(style); }
@@ -1933,16 +1977,33 @@
     var input = this;
     if (!file) return;
     file.text().then(function (text) {
-      var result = window.JaiProfileInfo.fromFile(info, JSON.parse(text));
+      var data = JSON.parse(text);
+      var putAway = makeWayFor(data);
+      if (putAway === null) return;
+      var result = window.JaiProfileInfo.fromFile(info, data);
       saveInfo();
       renderInfo();
       reapplyCards(0);
       cardsStatus('Loaded “' + file.name + '”: ' + plural(result.updated, 'character') + ' updated, ' +
-        plural(result.added, 'character') + ' added. ' + rosterProgress());
+        plural(result.added, 'character') + ' added. ' + rosterProgress() +
+        (putAway ? ' @' + putAway + '’s Profile data was put away; import their page again to get it back.' : ''));
       toast('Profile data loaded');
     }).catch(function (error) {
       cardsStatus('“' + file.name + '” is not a Profile data file (' + error.message + ').');
     }).then(function () { input.value = ''; });
+  });
+
+  // Empties Profile data, and takes what was built from it out of the document.
+  $('#info-start-over').addEventListener('click', function () {
+    if (!confirm('Empty Profile data? The characters, friends, text and design options in it are removed, ' +
+        'and the design built from them comes out of your About Me. Press Save Profile data first if you want a copy.')) return;
+    window.JaiProfileInfo.forget(info.identity.username);
+    startInfo(null);
+    saveInfo();
+    renderInfo();
+    reapplyCards(0);
+    cardsStatus('Profile data is empty. Import your profile to fill it in.');
+    toast('Profile data emptied');
   });
 
   // The same import lives in the Settings and Profile panels; importing from
@@ -2742,6 +2803,11 @@
       ['', 'Auto, from chats'], ['6', '6 stars'], ['5', '5 stars'], ['4', '4 stars'], ['3', '3 stars']] },
     { key: 'summary', label: 'Summary (Operator terminal: shown when its tile is pointed at)', type: 'textarea', placeholder: 'What the bot is about, in two or three lines.' },
     { key: 'members', label: 'Members, for a bot of several characters (Operator terminal)', type: 'textarea', placeholder: 'One to a line: Name | Title | A line about them | https://… their picture | https://… their chibi (optional)' },
+    { key: 'ikName', label: 'Short name (optional, Inter-Knot)', placeholder: 'Defaults to the start of the bot’s name' },
+    { key: 'ikGroup', label: 'Faction (optional, Inter-Knot)', placeholder: 'Defaults to a tag your characters share' },
+    { key: 'ikMood', label: 'Lobby weather (Inter-Knot)', type: 'select', options: [
+      ['', 'Auto'], ['petals', 'Petals'], ['snow', 'Snow'], ['embers', 'Embers']] },
+    { key: 'ikZoom', label: 'Lobby art size in % (Inter-Knot, cut-out art only)', placeholder: '100' },
     { key: 'featured', label: 'Feature in showcases', type: 'checkbox' }
   ];
 
@@ -2821,6 +2887,39 @@
     saveInfo();
     renderInfo();
     reapplyCards(0);
+  }
+
+  /*
+   * Profile data describes one creator. Before somebody else's page or data
+   * file is read into it, what is there is put away under its own name and
+   * the panel starts again: from what it held the last time that creator was
+   * worked on, or from nothing. Without this the two are mixed, and one
+   * creator's characters, posts and friends turn up in the other's profile.
+   * Returns the name that was put away, or '' when nothing had to be.
+   */
+  function makeWayFor(found) {
+    if (!window.JaiProfileInfo.isSomeoneElse(info, found)) return '';
+    var was = info.identity.username;
+    if (!window.JaiProfileInfo.keep(info) &&
+        !confirm('This is @' + found.identity.username + '’s profile, and there is no room left in this browser to keep @' +
+          was + '’s Profile data. Replace it anyway? (Save Profile data first if you want a copy.)')) return null;
+    startInfo(window.JaiProfileInfo.kept(found.identity.username));
+    return was;
+  }
+
+  /* The chosen design and the record of what it wrote belong to the document,
+   * not to the creator, so they carry over. */
+  function startInfo(next) {
+    var fresh = next || window.JaiProfileInfo.blank();
+    var wrote = info.layout.generated;
+    fresh.layout.style = info.layout.style || fresh.layout.style;
+    Object.keys(wrote).forEach(function (id) {
+      fresh.layout.generated[id] = [].concat(fresh.layout.generated[id] || [], wrote[id]);
+    });
+    window.JaiProfileInfo.replace(info, fresh);
+    cards.search = '';
+    cards.selected = {};
+    if ($('#cards-search')) $('#cards-search').value = '';
   }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -2939,6 +3038,11 @@
       cardsStatus('No JanitorAI profile found in ' + source + '.');
       return;
     }
+    var putAway = makeWayFor(found);
+    if (putAway === null) {
+      cardsStatus('Profile data was left as it is, for @' + info.identity.username + '.');
+      return;
+    }
     var result = window.JaiProfileInfo.merge(info, found);
     saveInfo();
     renderInfo();
@@ -2953,7 +3057,8 @@
       (missing > 0
         ? 'That page held ' + info.characters.length + ' of your ' + rosterTotal() +
           ' characters — save the other pages of your list the same way and press Add more pages.'
-        : 'Friends, social links and About Me sections are yours to add.'));
+        : 'Friends, social links and About Me sections are yours to add.') +
+      (putAway ? ' @' + putAway + '’s Profile data was put away; import their page again to get it back.' : ''));
   }
 
   $('#info-fill').addEventListener('click', function () {
@@ -3230,6 +3335,9 @@
     $('#cards-opt-fpAccent').value = cardOption('fpAccent');
     $('#cards-opt-fpNative').checked = cardOption('fpNative') === true;
     $('#cards-opt-fpGallery').checked = cardOption('fpGallery') !== false;
+    $('#cards-opt-ikFilm').checked = cardOption('ikFilm') !== false;
+    var ikMascot = $('#cards-opt-ikMascot');
+    if (document.activeElement !== ikMascot) ikMascot.value = options.fpMascot || '';
     var fpTheme = $('#cards-opt-fpTheme');
     if (!fpTheme.options.length && window.JaiFrontier) {
       fpTheme.innerHTML = Object.keys(window.JaiFrontier.themes).map(function (id) {
@@ -3240,7 +3348,7 @@
     // Empty means "the layout's own wording", which the placeholders show.
     ['title', 'kicker', 'launch', 'profileLabel', 'profileMark', 'friendsTitle', 'footerText',
       'steamBackground', 'steamFrameImage', 'steamLevel', 'steamStatus', 'steamSubtitle',
-      'feedName', 'feedCategory', 'redditTagline', 'redditBannerImage', 'gachaTitle', 'gachaArt', 'fpBackground', 'fpEmblem', 'fpCallsign', 'fpTicker', 'fpPools', 'fpMascot'].forEach(function (key) {
+      'feedName', 'feedCategory', 'redditTagline', 'redditBannerImage', 'gachaTitle', 'gachaArt', 'fpBackground', 'fpEmblem', 'fpCallsign', 'fpTicker', 'fpPools', 'fpMascot', 'ikWalls', 'ikTitle', 'ikUid', 'ikPosts', 'ikMessages'].forEach(function (key) {
       var field = $('#cards-opt-' + key);
       if (document.activeElement !== field) field.value = options[key] || '';
     });
@@ -3335,6 +3443,7 @@
     $('#cards-insert').disabled = needsRoster;
     $('#cards-insert-hint').textContent = needsRoster ? 'Add at least one character to build a profile.'
       : applied ? 'Rewrites only the generated block.'
+      : worn.wholePage ? 'Takes the place of the About Me your profile was imported with.'
       : 'Adds a generated block; the rest of your code is untouched.';
   }
 
@@ -3551,13 +3660,25 @@
     reapplyCards(0);
   });
 
+  $('#cards-opt-ikFilm').addEventListener('change', function () {
+    info.layout.options.ikFilm = this.checked;
+    saveInfo();
+    reapplyCards(0);
+  });
+  // The same picture as the Operator terminal's chibi, offered here as well.
+  $('#cards-opt-ikMascot').addEventListener('input', function () {
+    info.layout.options.fpMascot = this.value;
+    saveInfo();
+    reapplyCards();
+  });
+
   $('#cards-opt-feedStories').addEventListener('change', function () {
     info.layout.options.feedStories = this.checked;
     saveInfo();
     reapplyCards(0);
   });
 
-  $$('#cards-opt-title, #cards-opt-kicker, #cards-opt-launch, #cards-opt-slots, #cards-opt-filters, #cards-opt-filterlist, #cards-opt-accent, #cards-opt-preview, #cards-opt-profileLabel, #cards-opt-profileMark, #cards-opt-friendsTitle, #cards-opt-footerText, #cards-opt-steamTheme, #cards-opt-steamBackground, #cards-opt-steamFrame, #cards-opt-steamFrameImage, #cards-opt-steamLevel, #cards-opt-steamStatus, #cards-opt-steamSubtitle, #cards-opt-feedName, #cards-opt-feedCategory, #cards-opt-redditTagline, #cards-opt-redditBanner, #cards-opt-redditBannerImage, #cards-opt-gachaTitle, #cards-opt-gachaArt, #cards-opt-fpTheme, #cards-opt-fpAccent, #cards-opt-fpBackground, #cards-opt-fpEmblem, #cards-opt-fpCallsign, #cards-opt-fpTicker, #cards-opt-fpPools, #cards-opt-fpMascot')
+  $$('#cards-opt-title, #cards-opt-kicker, #cards-opt-launch, #cards-opt-slots, #cards-opt-filters, #cards-opt-filterlist, #cards-opt-accent, #cards-opt-preview, #cards-opt-profileLabel, #cards-opt-profileMark, #cards-opt-friendsTitle, #cards-opt-footerText, #cards-opt-steamTheme, #cards-opt-steamBackground, #cards-opt-steamFrame, #cards-opt-steamFrameImage, #cards-opt-steamLevel, #cards-opt-steamStatus, #cards-opt-steamSubtitle, #cards-opt-feedName, #cards-opt-feedCategory, #cards-opt-redditTagline, #cards-opt-redditBanner, #cards-opt-redditBannerImage, #cards-opt-gachaTitle, #cards-opt-gachaArt, #cards-opt-fpTheme, #cards-opt-fpAccent, #cards-opt-fpBackground, #cards-opt-fpEmblem, #cards-opt-fpCallsign, #cards-opt-fpTicker, #cards-opt-fpPools, #cards-opt-fpMascot, #cards-opt-ikWalls, #cards-opt-ikTitle, #cards-opt-ikUid, #cards-opt-ikPosts, #cards-opt-ikMessages')
     .forEach(function (input) {
       input.addEventListener('input', function () {
         var key = input.id.replace('cards-opt-', '');
@@ -3577,7 +3698,8 @@
 
   $('#cards-insert').addEventListener('click', function () {
     var worn = currentDesign();
-    if (worn.template) { applyDesign(worn); return; }
+    // A whole-page design going on for the first time makes room for itself.
+    if (worn.template || (worn.wholePage && !window.JaiHardcode.isApplied(state.code))) { applyDesign(worn); return; }
     commitStyle();
     var generatedRoster = window.JaiHardcodeSections
       ? window.JaiHardcodeSections.rosterForGenerated(state.code, info.characters)

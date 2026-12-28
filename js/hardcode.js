@@ -109,7 +109,18 @@
     // The archive of every character's pictures, on the dossier.
     fpGallery: true,
     // Turned over to deal the Overview's slides in a new order.
-    fpShuffle: 0
+    fpShuffle: 0,
+    // The Inter-Knot layout (js/interknot-profile.js): who the lobby's
+    // wallpapers are, the line under the username, the UID, posts and messages
+    // typed by the creator (empty = written from the characters), and whether
+    // Signal Search plays the recorded televisions or the drawn one. The
+    // mascot is the Operator terminal's fpMascot.
+    ikWalls: '',
+    ikTitle: '',
+    ikUid: '',
+    ikPosts: '',
+    ikMessages: '',
+    ikFilm: true
   };
 
   /* A design with markup all of its own writes it itself; the rest share the
@@ -117,6 +128,7 @@
   function ownEmitter(o) {
     if (o.style === 'steam') return global.JaiSteamProfile || null;
     if (o.style === 'frontier') return global.JaiFrontier || null;
+    if (o.style === 'inter-knot') return global.JaiInterKnot || null;
     return null;
   }
 
@@ -203,6 +215,12 @@
       // that is more than one (a party, a pair): shown side by side on its file.
       summary: String((entry && entry.summary) || '').trim(),
       members: members(entry && entry.members),
+      // The Inter-Knot layout's: the name on its plates, the faction, the
+      // lobby's weather and how large the art stands there.
+      ikName: String((entry && entry.ikName) || '').trim(),
+      ikGroup: String((entry && entry.ikGroup) || '').trim(),
+      ikMood: String((entry && entry.ikMood) || '').trim(),
+      ikZoom: String((entry && entry.ikZoom) || '').trim(),
       featured: !!(entry && entry.featured)
     };
   }

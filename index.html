@@ -227,8 +227,11 @@
              next one from it. -->
         <div class="info-import">
           <button type="button" id="info-save-file" class="btn btn-ghost btn-sm" title="Download everything in Profile data as a file">Save Profile data</button>
-          <label class="btn btn-ghost btn-sm" for="info-load-file" title="Bring a saved Profile data file back in. Characters it names are updated, new ones are added, nothing else is removed.">Load Profile data</label>
+          <label class="btn btn-ghost btn-sm" for="info-load-file" title="Bring a saved Profile data file back in. Characters it names are updated and new ones are added. Another creator's file replaces what is here.">Load Profile data</label>
           <input id="info-load-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div class="info-import">
+          <button type="button" id="info-start-over" class="btn btn-ghost btn-sm" title="Empty Profile data, to begin again with another profile">Start over</button>
         </div>
         <p class="cards-status" id="cards-status" aria-live="polite"></p>
 
@@ -388,6 +391,32 @@
               <button type="button" id="cards-opt-fpShuffle" class="btn btn-ghost btn-sm" title="The opening slideshow's order is dealt from your Profile data, and dealt again whenever it changes. This deals a new one now.">Shuffle the Overview</button>
               <label class="field field-check"><input type="checkbox" id="cards-opt-fpGallery"> <span>Asset archive on the dossier: every character's pictures, to look at and open</span></label>
               <p class="field-hint">This design writes your characters into the page, so each can have a screen of its own. It looks its best with your pictures. Per character, under <b>Characters</b>: <b>Stage art</b> is the tall picture on the slanted plate, <b>Portrait</b> is the roster tile, and <b>Hover art</b> is the wide scene behind that character's file (without one, the art is used out of focus). A <b>Chibi</b> is pinned to the file as a tag. Every character has a <b>Rarity</b> of 3 to 6 stars: left on Auto it comes from where the character stands among your others by chats (your top tenth are 6 stars), or set it yourself. Tick <b>Feature in showcases</b> on up to five for the opening slideshow. Up to 36 characters get a file. A new bot only appears once Profile data has it, which is what the live list underneath is for.</p>
+            </div>
+            <div data-design="inter-knot">
+              <label class="field">Mascot
+                <input type="url" id="cards-opt-ikMascot" placeholder="https://… defaults to your avatar">
+              </label>
+              <label class="field">Lobby characters (names, comma separated)
+                <input type="text" id="cards-opt-ikWalls" placeholder="Leave empty for your featured characters">
+              </label>
+              <div class="info-grid">
+                <label class="field">Title under your name
+                  <input type="text" id="cards-opt-ikTitle" placeholder="Your About me heading">
+                </label>
+                <label class="field">UID
+                  <input type="text" id="cards-opt-ikUid" placeholder="Made from your username">
+                </label>
+              </div>
+              <label class="field">Inter-Knot posts
+                <textarea id="cards-opt-ikPosts" rows="5" placeholder="Mira | Has anyone seen my umbrella? | Left it at the noodle shop. It is raining.&#10;&gt; Jonas | It is mine now."></textarea>
+              </label>
+              <p class="field-hint">One post to a line: <b>Name | Title | Text</b>. A line starting with <b>&gt;</b> is a reply to the post above it: <b>&gt; Name | Text</b>. A character's name signs the post with their picture. Leave it empty and your extra sections and characters fill the feed.</p>
+              <label class="field">Messages
+                <textarea id="cards-opt-ikMessages" rows="4" placeholder="Mira | Are you awake?&#10;&gt; I found the door you told me about.&#10;&gt; It was already open."></textarea>
+              </label>
+              <p class="field-hint">One conversation to a line: <b>Character | Subject</b>, then their messages under it, each starting with <b>&gt;</b>. Leave it empty and your lobby characters say their quote and description.</p>
+              <label class="field field-check"><input type="checkbox" id="cards-opt-ikFilm" checked> <span>Recorded television intro in Signal Search</span></label>
+              <p class="field-hint">The lobby, the icons and the pull animation are the same for everyone, so there is nothing to make for them. Per character, under <b>Characters</b>: <b>Stage art</b> with a clear background stands in the lobby and on stage, <b>Hover art</b> is the room behind it, <b>Tagline</b> is the line under the name, and <b>Summary</b> is the Story page. Without pictures of your own, the bot's image is shown as a framed card. <b>Rarity</b> sets the grade (5 or 6 stars is S, 4 is A, 3 is B); left on Auto, your most chatted characters are S.</p>
             </div>
             <div data-design="starfall">
               <label class="field">Banner title
@@ -715,6 +744,7 @@
 <script src="js/front-page-profile.js"></script>
 <script src="js/starfall-profile.js"></script>
 <script src="js/frontier-profile.js"></script>
+<script src="js/interknot-profile.js"></script>
 <script src="js/hardcode.js"></script>
 <script src="js/hardcode-sections.js"></script>
 <script src="js/profile-info.js"></script>

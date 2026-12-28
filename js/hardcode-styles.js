@@ -230,6 +230,8 @@
     ].join('\n');
   }
 
+  // `wholePage`: an interface in place of the page, so an About Me the profile
+  // was imported with is taken out when it goes on (see oldAboutMe in app.js).
   var STYLES = [
     {
       id: 'contact-select',
@@ -255,10 +257,20 @@
     },
     {
       id: 'frontier',
+      wholePage: true,
       name: 'Operator terminal (Frontier Protocol)',
       blurb: 'A whole interface in place of the page, in the manner of an industrial sci-fi game: a rail of screens, a slideshow of your featured characters on slanted plates, a roster, and a full file screen for every character with its own art and scene. Your characters are written in, so it shines with pictures of your own: a backdrop, and art, a tile and a scene per character.',
       css: function (o) {
         return global.JaiFrontier ? global.JaiFrontier.style(o) : '';
+      }
+    },
+    {
+      id: 'inter-knot',
+      wholePage: true,
+      name: 'Inter-Knot (Zenless-style)',
+      blurb: 'A whole interface in place of the page, in the manner of Zenless Zone Zero: a lobby with your characters as wallpapers, a file for each of them, a community feed, an inbox, events, and Signal Search, where a pull lights a wall of televisions and brings a character out on stage. An imported profile is enough to fill it.',
+      css: function (o) {
+        return global.JaiInterKnot ? global.JaiInterKnot.style(o) : '';
       }
     },
     {
